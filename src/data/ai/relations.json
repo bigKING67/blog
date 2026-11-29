@@ -153,5 +153,45 @@
 		"source": "copilot-studio-process-agents-2026",
 		"relation": "reference_for",
 		"target": "aios-agent-platform"
+	},
+	{
+		"source": "agentnative-v2-video",
+		"relation": "reference_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "agentnative-v2-video",
+		"relation": "reference_for",
+		"target": "aios-agent-workspace"
+	},
+	{
+		"source": "gemini-demolab",
+		"relation": "reference_for",
+		"target": "pi-67-deep-research"
+	},
+	{
+		"source": "gemini-demolab",
+		"relation": "reference_for",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "omniharness-rsi",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "omniharness-rsi",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "omniharness-rsi",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "gigachat-4-708b-a41b",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
 	}
 ]
