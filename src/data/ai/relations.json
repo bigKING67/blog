@@ -153,5 +153,30 @@
 		"source": "copilot-studio-process-agents-2026",
 		"relation": "reference_for",
 		"target": "aios-agent-platform"
+	},
+	{
+		"source": "video-relook",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "video-relook",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "modernelectra-edgecoder",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "modernelectra-edgecoder",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "nemotron-3-5-parse",
+		"relation": "informs",
+		"target": "aios-document-pipeline"
 	}
 ]
