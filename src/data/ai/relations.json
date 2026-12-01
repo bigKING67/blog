@@ -153,5 +153,40 @@
 		"source": "copilot-studio-process-agents-2026",
 		"relation": "reference_for",
 		"target": "aios-agent-platform"
+	},
+	{
+		"source": "nvidia-autofa",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "nvidia-autofa",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "inkling-2-mini-pi-adapted",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "inkling-2-mini-pi-adapted",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "grok-build",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "grok-build",
+		"relation": "reference_for",
+		"target": "aios-team-collaboration"
+	},
+	{
+		"source": "snapmat",
+		"relation": "informs",
+		"target": "aios-creative-engine"
 	}
 ]
