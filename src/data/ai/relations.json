@@ -153,5 +153,40 @@
 		"source": "copilot-studio-process-agents-2026",
 		"relation": "reference_for",
 		"target": "aios-agent-platform"
+	},
+	{
+		"source": "videocoevo",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "videocoevo",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "molmoweb-2",
+		"relation": "candidate_for",
+		"target": "pi-67-browser-runtime"
+	},
+	{
+		"source": "molmoweb-2",
+		"relation": "candidate_for",
+		"target": "pi-67-computer-use"
+	},
+	{
+		"source": "domino-planner",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "gemini-4-live-family",
+		"relation": "candidate_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "gemini-4-live-family",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
 	}
 ]
