@@ -153,5 +153,45 @@
 		"source": "copilot-studio-process-agents-2026",
 		"relation": "reference_for",
 		"target": "aios-agent-platform"
+	},
+	{
+		"source": "molmo3",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "molmo3",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "minimax-m4",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "minimax-m4",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "nvidia-rover",
+		"relation": "reference_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "sov-omni-1-mini",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "sov-omni-1-mini",
+		"relation": "informs",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "eva-multilingual",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
 	}
 ]
