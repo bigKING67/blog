@@ -153,5 +153,55 @@
 		"source": "copilot-studio-process-agents-2026",
 		"relation": "reference_for",
 		"target": "aios-agent-platform"
+	},
+	{
+		"source": "mini-frontier-lab",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "mini-frontier-lab",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "agentic-geometric-perception",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "agentic-geometric-perception",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "halotok",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "halotok",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "paddleocr-vl-1-8",
+		"relation": "informs",
+		"target": "aios-document-pipeline"
+	},
+	{
+		"source": "paddleocr-vl-1-8",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "openai-agents-sdk",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "openai-agents-sdk",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
 	}
 ]
