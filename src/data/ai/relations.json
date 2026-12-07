@@ -153,5 +153,1135 @@
 		"source": "copilot-studio-process-agents-2026",
 		"relation": "reference_for",
 		"target": "aios-agent-platform"
+	},
+	{
+		"source": "openai-frontier-containment-2026",
+		"relation": "informs",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "recursive-flint",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "recursive-flint",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "github-enterprise-app-installations",
+		"relation": "reference_for",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "flux-3-image-klein",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "openai-perturbai-agent-research",
+		"relation": "informs",
+		"target": "pi-67-deep-research"
+	},
+	{
+		"source": "openai-decisions-api",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "openai-decisions-api",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "hi3d-v1",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "vincie-next",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "pi-coding-agent",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "goose",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "canva-craft",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "episodic-video-text-memory-retrieval",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "agensh",
+		"relation": "reference_for",
+		"target": "aios-team-collaboration"
+	},
+	{
+		"source": "agensh",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "groundedvdr",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "groundedvdr",
+		"relation": "reference_for",
+		"target": "pi-67-deep-research"
+	},
+	{
+		"source": "tokengate",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "gpt-6-1-terra",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "google-genie-4",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "oracle-ai-media-models",
+		"relation": "reference_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "projectmem",
+		"relation": "candidate_for",
+		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "gemini-4-carbon",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "mistral-large-4",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "pika-h3-flex",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "github-agentic-workflows",
+		"relation": "reference_for",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "github-replica",
+		"relation": "reference_for",
+		"target": "aios-agent-workspace"
+	},
+	{
+		"source": "lfm3-model-family",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "lfm3-model-family",
+		"relation": "candidate_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "lfm3-model-family",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "particle-1",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "skillcompiler-paper",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "agenticds",
+		"relation": "reference_for",
+		"target": "pi-67-deep-research"
+	},
+	{
+		"source": "wizard-agentic-world",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "akamai-agent-sandbox",
+		"relation": "reference_for",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "video-research-agent",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "clover-35b-a3b-preview",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "sensenova-loop-9b-preview",
+		"relation": "candidate_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "mai-image-2-7",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "neo4j-context-engine",
+		"relation": "reference_for",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "meta-context-engineering",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "video-deepresearch",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "sentinelone-singularity-adr",
+		"relation": "reference_for",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "statebench",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "cuga-agent",
+		"relation": "reference_for",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "palette-deck-building",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "transformers-mic",
+		"relation": "reference_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "cwe-bench",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "tencent-hy4",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "agentic-video-generation-harness-review",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "qwenputer",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "gpt-6-cyber",
+		"relation": "reference_for",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "gpt-image-2-6",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "edenlive",
+		"relation": "reference_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "just-in-time-agent-memory",
+		"relation": "informs",
+		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "kanana-2-v-decide-3b-2611",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "gemini-omni-1-2-flash",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "cosmos3-nano-interactive-checkpoints",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "dsh-superagent-prototype",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "harness-adapters-safe-rl",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "harness-adapters-safe-rl",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "sensenova-6-8-code2video",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "cope-videolm",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "ampersand-v01",
+		"relation": "reference_for",
+		"target": "aios-team-collaboration"
+	},
+	{
+		"source": "tokeneconomizer",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "vimoo-1",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "arete-27b",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "claude-fable-mythos-5-2",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "meta-muse-ember",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "hope-moe-pruning",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "moss-live",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "microsoft-copilot-harness",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "ibm-microsoft-imagine-enterprise",
+		"relation": "reference_for",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "multimodal-knowledge-agent-mka",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "videostir",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "nvidia-openshell",
+		"relation": "reference_for",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "gemini-decision-1",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "qvac-botpsy-0-8b",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "rea-video",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "viggle-remake",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "copilotkit-openbot",
+		"relation": "reference_for",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "gemini-4-hydrogen",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "gemini-4-hydrogen",
+		"relation": "candidate_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "minimax-h3-image",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "shadcn-improve",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "databricks-genie",
+		"relation": "reference_for",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "zonos3-mini",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "qwen4-max-preview",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "qwen4-max-preview",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "ernie-5-5-flash-preview",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "bwm-forge",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "pixvid",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "world-labs-atlas",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "singularity-bench",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "singularity-bench",
+		"relation": "informs",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "meminstream",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "meminstream",
+		"relation": "reference_for",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "llama-cpp",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "scarlet",
+		"relation": "reference_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "perplexity-decider-v1-3",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "perplexity-decider-v1-3",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "expo-simulators",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "agentrun",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "agentrun",
+		"relation": "informs",
+		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "nemotron-for-science",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "nemotron-for-science",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "gpt-6-2-astra",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "gpt-6-2-sol",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "github-copilot-evals",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "wevisforensics",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "wevisforensics",
+		"relation": "informs",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "gemini-4-neon",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "seedance-2-5-flash",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "daisyrose-27b",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "openai-research-acceleration-jagged-frontier",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "inkling-2-mini",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "hermes-agent",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "scaleworld",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "diffusion-activation-steering",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "harness-adapters-qwen38-27b",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "rumble-2-flash",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "atto-embeddings",
+		"relation": "candidate_for",
+		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "v-jepa-lm",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "wavlate",
+		"relation": "candidate_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "specwm-streaming-world-model",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "sensenova-loop-9b",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "glm-5-4",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "strands-decider-v2",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "strands-decider-v2",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "dreamverse-harness",
+		"relation": "reference_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "dreamverse-harness",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "egocaptioner",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "vidtoc",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "ling-3-2-air",
+		"relation": "candidate_for",
+		"target": "aios-document-pipeline"
+	},
+	{
+		"source": "ling-3-2-air",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "videcide",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "shirudo",
+		"relation": "reference_for",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "wemm-video",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "wemm-video",
+		"relation": "candidate_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "videojson",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "videojson",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "fineproofenvs",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "fineproofenvs",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "robotrack",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "vibevideoagent",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "vibevideoagent",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "evolink-bench",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "evolink-bench",
+		"relation": "informs",
+		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "meterrouter",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "meterrouter",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "home-memory-harness",
+		"relation": "reference_for",
+		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "home-memory-harness",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "probfas",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "transharness",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "transharness",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "agentic-longlive",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "agentic-longlive",
+		"relation": "informs",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "skillsbench-lift-reanalysis",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "agentnative-v2-video",
+		"relation": "reference_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "agentnative-v2-video",
+		"relation": "reference_for",
+		"target": "aios-agent-workspace"
+	},
+	{
+		"source": "gemini-demolab",
+		"relation": "reference_for",
+		"target": "pi-67-deep-research"
+	},
+	{
+		"source": "gemini-demolab",
+		"relation": "reference_for",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "omniharness-rsi",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "omniharness-rsi",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "omniharness-rsi",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "gigachat-4-708b-a41b",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "video-relook",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "video-relook",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "modernelectra-edgecoder",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "modernelectra-edgecoder",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "nemotron-3-5-parse",
+		"relation": "informs",
+		"target": "aios-document-pipeline"
+	},
+	{
+		"source": "nvidia-autofa",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "nvidia-autofa",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "inkling-2-mini-pi-adapted",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "inkling-2-mini-pi-adapted",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "grok-build",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "grok-build",
+		"relation": "reference_for",
+		"target": "aios-team-collaboration"
+	},
+	{
+		"source": "snapmat",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "dr-tulu2-4b",
+		"relation": "candidate_for",
+		"target": "pi-67-deep-research"
+	},
+	{
+		"source": "dr-tulu2-4b",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "amazon-ergo-1-0",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "unlimited-svg",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "granite-embedding-748m-vision-r2",
+		"relation": "candidate_for",
+		"target": "aios-document-pipeline"
+	},
+	{
+		"source": "granite-embedding-748m-vision-r2",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "videocoevo",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "videocoevo",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "molmoweb-2",
+		"relation": "candidate_for",
+		"target": "pi-67-browser-runtime"
+	},
+	{
+		"source": "molmoweb-2",
+		"relation": "candidate_for",
+		"target": "pi-67-computer-use"
+	},
+	{
+		"source": "domino-planner",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "gemini-4-live-family",
+		"relation": "candidate_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "gemini-4-live-family",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "molmo3",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "molmo3",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "minimax-m4",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "minimax-m4",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "nvidia-rover",
+		"relation": "reference_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "sov-omni-1-mini",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "sov-omni-1-mini",
+		"relation": "informs",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "eva-multilingual",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "qwen4-35b-a3b",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "qwen4-35b-a3b",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "microsoft-sico-gui",
+		"relation": "candidate_for",
+		"target": "pi-67-computer-use"
+	},
+	{
+		"source": "microsoft-sico-gui",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "qvac-visionpsy2",
+		"relation": "candidate_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "qvac-visionpsy2",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "abot-world-0-5",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "abot-world-0-5",
+		"relation": "informs",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "litert-lm",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "litert-lm",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "previsworld",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "previsworld",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "frontiercs-2",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "frontiercs-2",
+		"relation": "reference_for",
+		"target": "review-craft-evaluation"
+	},
+	{
+		"source": "evidence-grounded-trajectory-diagnosis",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "evidence-grounded-trajectory-diagnosis",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "mini-frontier-lab",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "mini-frontier-lab",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "agentic-geometric-perception",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "agentic-geometric-perception",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "halotok",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "halotok",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "paddleocr-vl-1-8",
+		"relation": "informs",
+		"target": "aios-document-pipeline"
+	},
+	{
+		"source": "paddleocr-vl-1-8",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "openai-agents-sdk",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "openai-agents-sdk",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
 	}
 ]
