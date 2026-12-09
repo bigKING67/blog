@@ -2,29 +2,68 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils";
+import getReadingTime from "reading-time";
 import { POST_CATEGORIES } from "@/config/categoryConfig";
 
-// // Retrieve posts and sort them by publication date
-async function getRawSortedPosts() {
-	const allBlogPosts = await getCollection("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+export type SortablePost = {
+	id: string;
+	data: {
+		pinned?: boolean;
+		published: Date | string;
+	};
+};
 
-	const sorted = allBlogPosts.sort((a, b) => {
-		// 首先按置顶状态排序，置顶文章在前
-		if (a.data.pinned && !b.data.pinned) return -1;
-		if (!a.data.pinned && b.data.pinned) return 1;
+/**
+ * 严格弱序（Strict Weak Ordering）比较器：
+ * 1. pinned 优先
+ * 2. published 降序
+ * 3. id 字典序升序作为确定性平局决胜
+ */
+export function comparePosts(a: SortablePost, b: SortablePost): number {
+	const pinA = a.data.pinned ? 1 : 0;
+	const pinB = b.data.pinned ? 1 : 0;
+	if (pinA !== pinB) return pinB - pinA;
 
-		// 如果置顶状态相同，则按发布日期排序
-		const dateA = new Date(a.data.published);
-		const dateB = new Date(b.data.published);
-		return dateA > dateB ? -1 : 1;
-	});
-	return sorted;
+	const timeA = new Date(a.data.published).getTime();
+	const timeB = new Date(b.data.published).getTime();
+	if (timeA !== timeB) return timeB - timeA;
+
+	if (a.id < b.id) return -1;
+	if (a.id > b.id) return 1;
+	return 0;
+}
+
+const titleSegmenter = new Intl.Segmenter("zh", { granularity: "word" });
+
+let cachedProdPosts: Promise<CollectionEntry<"posts">[]> | null = null;
+
+async function getRawSortedPosts(): Promise<CollectionEntry<"posts">[]> {
+	const load = async (): Promise<CollectionEntry<"posts">[]> => {
+		const allBlogPosts = await getCollection("posts", ({ data }) =>
+			import.meta.env.PROD ? data.draft !== true : true,
+		);
+		return [...allBlogPosts].sort(comparePosts);
+	};
+
+	if (import.meta.env.PROD) {
+		if (!cachedProdPosts) cachedProdPosts = load();
+		return cachedProdPosts;
+	}
+	return load();
 }
 
 export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
-	const sorted = await getRawSortedPosts();
+	const raw = await getRawSortedPosts();
+	const sorted = raw.map((post) => ({
+		...post,
+		data: {
+			...post.data,
+			nextSlug: "",
+			nextTitle: "",
+			prevSlug: "",
+			prevTitle: "",
+		},
+	}));
 
 	for (let i = 1; i < sorted.length; i++) {
 		sorted[i].data.nextSlug = sorted[i - 1].id;
@@ -37,45 +76,43 @@ export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
 
 	return sorted;
 }
+
 export type PostForList = {
 	id: string;
 	data: CollectionEntry<"posts">["data"];
 };
+
 export async function getSortedPostsList(): Promise<PostForList[]> {
-	const sortedFullPosts = await getRawSortedPosts();
-
-	// delete post.body
-	const sortedPostsList = sortedFullPosts.map((post) => ({
-		id: post.id,
-		data: post.data,
-	}));
-
-	return sortedPostsList;
+	const sorted = await getRawSortedPosts();
+	return sorted.map((post) => ({ id: post.id, data: post.data }));
 }
+
 export type Tag = {
 	name: string;
 	count: number;
 };
 
+export function aggregateTags(
+	posts: ReadonlyArray<{ data: { tags?: readonly string[] } }>,
+): Tag[] {
+	const countMap = new Map<string, number>();
+	for (const post of posts) {
+		for (const tag of post.data.tags ?? []) {
+			countMap.set(tag, (countMap.get(tag) ?? 0) + 1);
+		}
+	}
+	return [...countMap.entries()]
+		.sort(
+			([a], [b]) =>
+				a.toLowerCase().localeCompare(b.toLowerCase()) ||
+				(a < b ? -1 : a > b ? 1 : 0),
+		)
+		.map(([name, count]) => ({ name, count }));
+}
+
 export async function getTagList(): Promise<Tag[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
-
-	const countMap: { [key: string]: number } = {};
-	allBlogPosts.forEach((post: { data: { tags: string[] } }) => {
-		post.data.tags.forEach((tag: string) => {
-			if (!countMap[tag]) countMap[tag] = 0;
-			countMap[tag]++;
-		});
-	});
-
-	// sort tags
-	const keys: string[] = Object.keys(countMap).sort((a, b) => {
-		return a.toLowerCase().localeCompare(b.toLowerCase());
-	});
-
-	return keys.map((key) => ({ name: key, count: countMap[key] }));
+	const posts = await getRawSortedPosts();
+	return aggregateTags(posts);
 }
 
 export type Category = {
@@ -84,74 +121,55 @@ export type Category = {
 	url: string;
 };
 
-export async function getCategoryList(): Promise<Category[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
-	const count: { [key: string]: number } = {};
-	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
-		if (!post.data.category) {
-			const ucKey = i18n(I18nKey.uncategorized);
-			count[ucKey] = count[ucKey] ? count[ucKey] + 1 : 1;
-			return;
-		}
+export function aggregateCategories(
+	posts: ReadonlyArray<{ data: { category?: string | null } }>,
+	uncategorizedLabel: string = i18n(I18nKey.uncategorized),
+): Category[] {
+	const count = new Map<string, number>();
+	for (const post of posts) {
+		const raw = post.data.category;
+		const key =
+			raw === null || raw === undefined || String(raw).trim() === ""
+				? uncategorizedLabel
+				: String(raw).trim();
+		count.set(key, (count.get(key) ?? 0) + 1);
+	}
 
-		const categoryName =
-			typeof post.data.category === "string"
-				? post.data.category.trim()
-				: String(post.data.category).trim();
-
-		count[categoryName] = count[categoryName] ? count[categoryName] + 1 : 1;
-	});
-
-	// 固定展示预设分类（即使 count 为 0），顺序见 categoryConfig
 	const ret: Category[] = [];
 	const used = new Set<string>();
 	for (const c of POST_CATEGORIES) {
 		used.add(c);
-		ret.push({
-			name: c,
-			count: count[c] || 0,
-			url: getCategoryUrl(c),
-		});
+		ret.push({ name: c, count: count.get(c) ?? 0, url: getCategoryUrl(c) });
 	}
 
-	// 历史/临时分类（不在预设里）仍展示，排在后面
-	const extras = Object.keys(count)
+	const extras = [...count.keys()]
 		.filter((c) => !used.has(c))
 		.sort(
 			(a, b) =>
-				count[b] - count[a] || a.toLowerCase().localeCompare(b.toLowerCase()),
+				(count.get(b) ?? 0) - (count.get(a) ?? 0) ||
+				a.toLowerCase().localeCompare(b.toLowerCase()) ||
+				(a < b ? -1 : a > b ? 1 : 0),
 		);
 	for (const c of extras) {
-		ret.push({
-			name: c,
-			count: count[c],
-			url: getCategoryUrl(c),
-		});
+		ret.push({ name: c, count: count.get(c) ?? 0, url: getCategoryUrl(c) });
 	}
 	return ret;
 }
 
-/**
- * 对标题进行分词，支持中英文混合
- * 使用 Intl.Segmenter 对中文分词，英文按空格分词
- * 过滤标点和空白，英文统一小写
- */
-function tokenizeTitle(title: string): Set<string> {
+export async function getCategoryList(): Promise<Category[]> {
+	const posts = await getRawSortedPosts();
+	return aggregateCategories(posts);
+}
+
+export function tokenizeTitle(title: string): Set<string> {
 	const tokens = new Set<string>();
-	const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
-	for (const { segment, isWordLike } of segmenter.segment(title)) {
-		if (!isWordLike) continue;
-		tokens.add(segment.toLowerCase());
+	for (const { segment, isWordLike } of titleSegmenter.segment(title)) {
+		if (isWordLike) tokens.add(segment.toLowerCase());
 	}
 	return tokens;
 }
 
-/**
- * 计算两个集合的 Jaccard 相似度
- */
-function jaccardSimilarity(a: Set<string>, b: Set<string>): number {
+export function jaccardSimilarity(a: Set<string>, b: Set<string>): number {
 	if (a.size === 0 && b.size === 0) return 0;
 	let intersection = 0;
 	for (const item of a) {
@@ -161,23 +179,22 @@ function jaccardSimilarity(a: Set<string>, b: Set<string>): number {
 	return union === 0 ? 0 : intersection / union;
 }
 
-/**
- * 获取相关文章推荐
- * 评分公式: totalScore = tagMatchScore + titleSimilarityScore + timeFreshnessScore + categoryBonus
- * - tagMatchScore (0-100): 标签 Jaccard 相似度 × 100
- * - titleSimilarityScore (0-100): 标题分词 Jaccard 相似度 × 100
- * - timeFreshnessScore (0-30): 6 个月半衰期指数衰减
- * - categoryBonus (0 or 10): 同分类加 10 分
- */
+export function computeFreshnessScore(
+	published: Date | string,
+	nowMs: number,
+): number {
+	const pubMs = new Date(published).getTime();
+	if (Number.isNaN(pubMs)) return 0;
+	const days = Math.max(0, (nowMs - pubMs) / (1000 * 60 * 60 * 24));
+	return 30 * Math.exp((-Math.LN2 * days) / 180);
+}
+
 export async function getRelatedPosts(
 	currentPost: CollectionEntry<"posts">,
 	maxCount = 5,
 ): Promise<PostForList[]> {
-	const allPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
-
-	// 排除自身和加密文章
+	if (maxCount <= 0) return [];
+	const allPosts = await getRawSortedPosts();
 	const candidates = allPosts.filter(
 		(p) => p.id !== currentPost.id && !p.data.password,
 	);
@@ -188,63 +205,45 @@ export async function getRelatedPosts(
 	const now = Date.now();
 
 	const scored = candidates.map((post) => {
-		const postTags = new Set(post.data.tags || []);
-
-		// tagMatchScore (0-100)
-		const tagMatchScore = jaccardSimilarity(currentTags, postTags) * 100;
-
-		// titleSimilarityScore (0-100)
-		const postTokens = tokenizeTitle(post.data.title);
+		const tagMatchScore =
+			jaccardSimilarity(currentTags, new Set(post.data.tags || [])) * 100;
 		const titleSimilarityScore =
-			jaccardSimilarity(currentTokens, postTokens) * 100;
-
-		// timeFreshnessScore (0-30): 6 个月半衰期
-		const daysSincePublished =
-			(now - new Date(post.data.published).getTime()) / (1000 * 60 * 60 * 24);
-		const timeFreshnessScore =
-			30 * Math.exp((-Math.LN2 * daysSincePublished) / 180);
-
-		// categoryBonus (0 or 10)
-		const postCategory = post.data.category || "";
+			jaccardSimilarity(currentTokens, tokenizeTitle(post.data.title)) * 100;
+		const timeFreshnessScore = computeFreshnessScore(post.data.published, now);
 		const categoryBonus =
-			currentCategory && postCategory && currentCategory === postCategory
-				? 10
-				: 0;
-
-		const totalScore =
-			tagMatchScore + titleSimilarityScore + timeFreshnessScore + categoryBonus;
-
+			currentCategory && post.data.category === currentCategory ? 10 : 0;
 		return {
 			post,
-			totalScore,
+			totalScore:
+				tagMatchScore +
+				titleSimilarityScore +
+				timeFreshnessScore +
+				categoryBonus,
 			tagMatchScore,
-			timeFreshnessScore,
-			categoryBonus,
+			fallbackScore: timeFreshnessScore + categoryBonus,
 		};
 	});
 
-	// 按总分降序排列
-	scored.sort((a, b) => b.totalScore - a.totalScore);
+	const byTotal = (
+		a: (typeof scored)[number],
+		b: (typeof scored)[number],
+	): number =>
+		b.totalScore - a.totalScore ||
+		(a.post.id < b.post.id ? -1 : a.post.id > b.post.id ? 1 : 0);
 
-	// 优先取有标签匹配的
-	const withTagMatch = scored.filter((s) => s.tagMatchScore > 0);
-	const withoutTagMatch = scored.filter((s) => s.tagMatchScore === 0);
+	const withTagMatch = scored.filter((s) => s.tagMatchScore > 0).sort(byTotal);
+	const result: PostForList[] = withTagMatch
+		.slice(0, maxCount)
+		.map((s) => ({ id: s.post.id, data: s.post.data }));
 
-	const result: PostForList[] = [];
-
-	for (const s of withTagMatch) {
-		if (result.length >= maxCount) break;
-		result.push({ id: s.post.id, data: s.post.data });
-	}
-
-	// 不足时从剩余候选中按 timeFreshnessScore + categoryBonus 降序补充
 	if (result.length < maxCount) {
-		withoutTagMatch.sort(
-			(a, b) =>
-				b.timeFreshnessScore +
-				b.categoryBonus -
-				(a.timeFreshnessScore + a.categoryBonus),
-		);
+		const withoutTagMatch = scored
+			.filter((s) => s.tagMatchScore === 0)
+			.sort(
+				(a, b) =>
+					b.fallbackScore - a.fallbackScore ||
+					(a.post.id < b.post.id ? -1 : a.post.id > b.post.id ? 1 : 0),
+			);
 		for (const s of withoutTagMatch) {
 			if (result.length >= maxCount) break;
 			result.push({ id: s.post.id, data: s.post.data });
@@ -252,4 +251,50 @@ export async function getRelatedPosts(
 	}
 
 	return result;
+}
+
+/**
+ * 轻量纯文本字数/阅读时长/摘要计算（无需触发完整 Remark/Rehype/Mermaid/Shiki 渲染）
+ */
+export function getPostMetrics(body?: string): {
+	words: number;
+	minutes: number;
+	excerpt: string;
+} {
+	if (!body) return { words: 0, minutes: 1, excerpt: "" };
+	const stripped = body
+		.replace(/```[\s\S]*?```/g, " ")
+		.replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+		.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+		.replace(/<[^>]+>/g, " ")
+		.replace(/`([^`]+)`/g, "$1");
+	const rt = getReadingTime(stripped);
+
+	let excerpt = "";
+	for (const block of body.split(/\n\s*\n/)) {
+		const trimmed = block.trim();
+		if (
+			!trimmed ||
+			trimmed.startsWith("#") ||
+			trimmed.startsWith("```") ||
+			trimmed.startsWith(">") ||
+			trimmed.startsWith("![") ||
+			trimmed.startsWith("<") ||
+			trimmed.startsWith("---")
+		) {
+			continue;
+		}
+		excerpt = trimmed
+			.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+			.replace(/[*_`~]/g, "")
+			.replace(/\s+/g, " ")
+			.trim();
+		if (excerpt) break;
+	}
+
+	return {
+		words: rt.words,
+		minutes: Math.max(1, Math.round(rt.minutes)),
+		excerpt,
+	};
 }

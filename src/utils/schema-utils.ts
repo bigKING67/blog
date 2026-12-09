@@ -6,12 +6,28 @@ export function toAbsoluteUrl(
 	base: URL | string,
 ): string | null {
 	if (!src) return null;
-	if (src.startsWith("http://") || src.startsWith("https://")) return src;
-	if (src.startsWith("//")) return new URL(src, base).toString();
-	if (src.startsWith("data:")) return src;
+	if (/^https?:\/\//i.test(src)) {
+		try {
+			return new URL(src).toString();
+		} catch {
+			return null;
+		}
+	}
+	if (src.startsWith("//")) {
+		try {
+			return new URL(src, base).toString();
+		} catch {
+			return null;
+		}
+	}
+	if (/^data:/i.test(src)) return src;
 	if (!src.startsWith("/")) return null;
 
-	return new URL(url(src), base).toString();
+	try {
+		return new URL(url(src), base).toString();
+	} catch {
+		return null;
+	}
 }
 
 function resolveSiteRoot(site: URL | string): string {
@@ -21,7 +37,7 @@ function resolveSiteRoot(site: URL | string): string {
 function getIdentityLinks(links: ProfileConfig["links"]): string[] {
 	return links
 		.map((link) => link.url)
-		.filter((link) => /^https?:\/\//.test(link));
+		.filter((link) => /^https?:\/\//i.test(link));
 }
 
 export type PersonEntityOptions = {
@@ -37,7 +53,6 @@ export function buildPersonEntity(
 ): Record<string, unknown> {
 	const siteRoot = resolveSiteRoot(options.site);
 	const sameAs = getIdentityLinks(options.profileConfig.links);
-
 	return {
 		"@type": "Person",
 		"@id": `${siteRoot}#person`,

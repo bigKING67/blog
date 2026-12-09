@@ -110,7 +110,12 @@ export function generateSidebarClasses(
 		"onload-animation",
 	];
 
-	if (config.isBothSidebars && config.tabletSidebar === "right") {
+	const activeBoth =
+		config.isBothSidebars &&
+		config.hasLeftComponents &&
+		config.hasRightComponents;
+
+	if (activeBoth && config.tabletSidebar === "right") {
 		// 双侧栏+平板端显示右侧栏：左侧栏仅在1280px+显示
 		classes.push("xl:block");
 	} else {
@@ -129,7 +134,12 @@ export function generateRightSidebarClasses(
 ): string {
 	const classes = ["mb-4", "hidden", "onload-animation"];
 
-	if (config.isBothSidebars && config.tabletSidebar === "right") {
+	const activeBoth =
+		config.isBothSidebars &&
+		config.hasLeftComponents &&
+		config.hasRightComponents;
+
+	if (activeBoth && config.tabletSidebar === "right") {
 		// 双侧栏+平板端显示右侧栏：769px+显示右侧栏
 		classes.push(
 			"md:block",
@@ -140,7 +150,7 @@ export function generateRightSidebarClasses(
 			"md:col-start-2", // 平板端在第2列
 			"xl:col-start-3", // 桌面端在第3列
 		);
-	} else if (config.isBothSidebars) {
+	} else if (activeBoth) {
 		// 双侧栏+平板端显示左侧栏（默认）：仅1280px+显示
 		classes.push(
 			"xl:block",
@@ -150,8 +160,8 @@ export function generateRightSidebarClasses(
 			"xl:max-w-70",
 			"xl:col-start-3",
 		);
-	} else if (config.position === "right") {
-		// 仅右侧栏模式（非双侧栏）：769px+显示，在第2列
+	} else if (config.hasRightComponents && !config.hasLeftComponents) {
+		// 仅右侧栏有效（含 position="both" 但左栏无启用组件的场景）：769px+显示，在第2列
 		classes.push(
 			"md:block",
 			"md:row-start-1",

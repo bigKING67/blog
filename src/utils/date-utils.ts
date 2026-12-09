@@ -1,121 +1,154 @@
 import { siteConfig } from "../config";
 
-export function formatDateToYYYYMMDD(date: Date): string {
-	return date.toISOString().substring(0, 10);
+const LOCALE_MAP: Record<string, string> = {
+	zh_CN: "zh-CN",
+	zh_TW: "zh-TW",
+	en: "en-US",
+	ja: "ja-JP",
+	ko: "ko-KR",
+	ru: "ru-RU",
+};
+
+const formatterCache = new Map<string, Intl.DateTimeFormat>();
+
+function getFormatter(
+	locale: string,
+	options: Intl.DateTimeFormatOptions,
+): Intl.DateTimeFormat {
+	const key = `${locale}|${JSON.stringify(options)}`;
+	let fmt = formatterCache.get(key);
+	if (!fmt) {
+		fmt = new Intl.DateTimeFormat(locale, options);
+		formatterCache.set(key, fmt);
+	}
+	return fmt;
 }
 
-// 国际化日期格式化函数
+function toDate(dateInput: Date | string): Date {
+	return typeof dateInput === "string" ? new Date(dateInput) : dateInput;
+}
+
+function extractParts(
+	fmt: Intl.DateTimeFormat,
+	date: Date,
+): Record<string, string> {
+	const map: Record<string, string> = Object.create(null);
+	for (const p of fmt.formatToParts(date)) {
+		map[p.type] = p.value;
+	}
+	return map;
+}
+
+export function formatDateToYYYYMMDD(date: Date, timezone?: string): string {
+	if (Number.isNaN(date.getTime())) return "";
+	const tz = timezone ?? siteConfig.timezone;
+	if (!tz) return date.toISOString().substring(0, 10);
+	try {
+		const p = extractParts(
+			getFormatter("en-CA", {
+				timeZone: tz,
+				year: "numeric",
+				month: "2-digit",
+				day: "2-digit",
+			}),
+			date,
+		);
+		return `${p.year}-${p.month}-${p.day}`;
+	} catch {
+		return date.toISOString().substring(0, 10);
+	}
+}
+
 export function formatDateI18n(
 	dateInput: Date | string,
 	includeTime?: boolean,
 ): string {
-	const date = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
-	const lang = siteConfig.lang || "en";
-
-	// 根据语言设置不同的日期格式
+	const date = toDate(dateInput);
+	if (Number.isNaN(date.getTime())) return "";
+	const locale = LOCALE_MAP[siteConfig.lang || "zh_CN"] || "zh-CN";
 	const options: Intl.DateTimeFormatOptions = {
 		year: "numeric",
 		month: "long",
 		day: "numeric",
+		...(includeTime
+			? { hour: "2-digit", minute: "2-digit", second: "2-digit" }
+			: {}),
+		...(siteConfig.timezone ? { timeZone: siteConfig.timezone } : {}),
 	};
-
-	if (includeTime) {
-		options.hour = "2-digit";
-		options.minute = "2-digit";
-		options.second = "2-digit";
-	}
-
-	// 如果配置了时区，则将其用于格式化（IANA 时区字符串）
-	if (siteConfig.timezone) {
-		(options as Intl.DateTimeFormatOptions).timeZone = siteConfig.timezone;
-	}
-
-	// 语言代码映射
-	const localeMap: Record<string, string> = {
-		zh_CN: "zh-CN",
-		zh_TW: "zh-TW",
-		en: "en-US",
-		ja: "ja-JP",
-		ko: "ko-KR",
-		es: "es-ES",
-		th: "th-TH",
-		vi: "vi-VN",
-		tr: "tr-TR",
-		id: "id-ID",
-		fr: "fr-FR",
-		de: "de-DE",
-		ru: "ru-RU",
-		ar: "ar-SA",
-	};
-
-	const locale = localeMap[lang] || "en-US";
-	return includeTime
-		? date.toLocaleString(locale, options)
-		: date.toLocaleDateString(locale, options);
+	return getFormatter(locale, options).format(date);
 }
 
-// 国际化日期时间格式化函数（带时分秒）
 export function formatDateI18nWithTime(dateInput: Date | string): string {
 	return formatDateI18n(dateInput, true);
 }
 
 export function formatDynamicDate(dateInput: Date | string): string {
-	const date = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
-	const parts = new Intl.DateTimeFormat("en-CA", {
-		timeZone: "UTC",
-		year: "numeric",
-		month: "2-digit",
-		day: "2-digit",
-		hour: "2-digit",
-		minute: "2-digit",
-		second: "2-digit",
-		hourCycle: "h23",
-	}).formatToParts(date);
-	const get = (type: Intl.DateTimeFormatPartTypes) =>
-		parts.find((part) => part.type === type)?.value || "";
-	return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}:${get("second")}`;
+	const date = toDate(dateInput);
+	if (Number.isNaN(date.getTime())) return "";
+	const p = extractParts(
+		getFormatter("en-CA", {
+			timeZone: "UTC",
+			year: "numeric",
+			month: "2-digit",
+			day: "2-digit",
+			hour: "2-digit",
+			minute: "2-digit",
+			second: "2-digit",
+			hourCycle: "h23",
+		}),
+		date,
+	);
+	return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second}`;
 }
 
 export function formatTimezoneOffset(
 	timezone: string,
 	dateInput: Date | string,
 ): string {
-	const date = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
-	const timezoneName = new Intl.DateTimeFormat("en-US", {
-		timeZone: timezone,
-		timeZoneName: "longOffset",
-	})
-		.formatToParts(date)
-		.find((part) => part.type === "timeZoneName")?.value;
-
-	if (!timezoneName || timezoneName === "GMT") return "UTC";
-
-	return timezoneName
-		.replace("GMT", "UTC")
-		.replace(/([+-])0(\d)/, "$1$2")
-		.replace(":00", "");
+	const date = toDate(dateInput);
+	if (Number.isNaN(date.getTime())) return "UTC";
+	try {
+		const name = extractParts(
+			getFormatter("en-US", {
+				timeZone: timezone,
+				timeZoneName: "longOffset",
+			}),
+			date,
+		).timeZoneName;
+		if (!name || name === "GMT") return "UTC";
+		return name
+			.replace("GMT", "UTC")
+			.replace(/([+-])0(\d)/, "$1$2")
+			.replace(":00", "");
+	} catch {
+		return "UTC";
+	}
 }
 
-// 统一格式为 YYYY-MM-DD HH:mm，支持站点时区
-export function formatDateTimeToYYYYMMDDHHmm(dateInput: Date | string): string {
-	const date = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
-
+export function formatDateTimeToYYYYMMDDHHmm(
+	dateInput: Date | string,
+	timezone?: string,
+): string {
+	const date = toDate(dateInput);
+	if (Number.isNaN(date.getTime())) return "";
+	const tz = timezone ?? siteConfig.timezone;
 	const options: Intl.DateTimeFormatOptions = {
 		year: "numeric",
 		month: "2-digit",
 		day: "2-digit",
 		hour: "2-digit",
 		minute: "2-digit",
-		hour12: false,
+		hourCycle: "h23",
+		...(tz ? { timeZone: tz } : {}),
 	};
-
-	if (siteConfig.timezone) {
-		options.timeZone = siteConfig.timezone;
+	try {
+		const p = extractParts(getFormatter("en-CA", options), date);
+		return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+	} catch {
+		const p = extractParts(
+			getFormatter("en-CA", { ...options, timeZone: "UTC" }),
+			date,
+		);
+		return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
 	}
-
-	const parts = new Intl.DateTimeFormat("en-CA", options).formatToParts(date);
-	const get = (type: Intl.DateTimeFormatPartTypes) =>
-		parts.find((p) => p.type === type)?.value || "";
-
-	return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}`;
 }

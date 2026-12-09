@@ -1,14 +1,32 @@
 import type { CollectionEntry } from "astro:content";
 
+export type SortableDynamic = {
+	id: string;
+	data: {
+		pinned?: boolean;
+		published: Date;
+	};
+};
+
+export function compareDynamics(
+	a: SortableDynamic,
+	b: SortableDynamic,
+): number {
+	const pinA = a.data.pinned ? 1 : 0;
+	const pinB = b.data.pinned ? 1 : 0;
+	if (pinA !== pinB) return pinB - pinA;
+
+	const diff = b.data.published.getTime() - a.data.published.getTime();
+	if (diff !== 0) return diff;
+
+	if (a.id < b.id) return -1;
+	if (a.id > b.id) return 1;
+	return 0;
+}
+
 export const sortDynamics = (
-	entries: CollectionEntry<"dynamic">[],
-): CollectionEntry<"dynamic">[] =>
-	entries.sort((a, b) => {
-		// 置顶优先，然后按发布时间降序
-		if (a.data.pinned && !b.data.pinned) return -1;
-		if (!a.data.pinned && b.data.pinned) return 1;
-		return b.data.published.getTime() - a.data.published.getTime();
-	});
+	entries: ReadonlyArray<CollectionEntry<"dynamic">>,
+): CollectionEntry<"dynamic">[] => [...entries].sort(compareDynamics);
 
 export const dynamicSlug = (id: string): string =>
 	id.replace(/\.(md|mdx)$/i, "");

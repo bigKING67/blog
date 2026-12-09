@@ -68,8 +68,11 @@ export const getDefaultBackground = (): string => {
 
 // 检查是否为首页
 export const isHomePage = (pathname: string): boolean => {
-	// 获取 base URL
-	const baseUrl = import.meta.env.BASE_URL || "/";
+	const baseUrl =
+		(typeof import.meta !== "undefined" &&
+			(import.meta as ImportMeta & { env?: Record<string, string> }).env
+				?.BASE_URL) ||
+		"/";
 	const baseUrlNoSlash = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
 
 	if (pathname === baseUrl) return true;
@@ -79,15 +82,14 @@ export const isHomePage = (pathname: string): boolean => {
 	return false;
 };
 
-// 获取横幅偏移量
+// 获取横幅偏移量（免疫原型链键如 toString/constructor）
 export const getBannerOffset = (position = "center"): string => {
-	const bannerOffsetByPosition = {
-		top: "100vh",
-		center: "50vh",
-		bottom: "0",
-	};
-	return (
-		bannerOffsetByPosition[position as keyof typeof bannerOffsetByPosition] ||
-		"50vh"
-	);
+	switch (position) {
+		case "top":
+			return "100vh";
+		case "bottom":
+			return "0";
+		default:
+			return "50vh";
+	}
 };

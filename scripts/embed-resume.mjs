@@ -29,18 +29,45 @@ function runGit(resumeRoot, args) {
 	}).trim();
 }
 
-function assertSeparateDirectories(sourceDir, targetDir) {
-	const sourcePrefix = `${sourceDir}${sep}`;
-	const targetPrefix = `${targetDir}${sep}`;
+export function assertSeparateDirectories(sourceDir, targetDir) {
+	const resolvedSource = resolve(sourceDir);
+	const resolvedTarget = resolve(targetDir);
+	const sourcePrefix = resolvedSource.endsWith(sep)
+		? resolvedSource
+		: `${resolvedSource}${sep}`;
+	const targetPrefix = resolvedTarget.endsWith(sep)
+		? resolvedTarget
+		: `${resolvedTarget}${sep}`;
 	if (
-		sourceDir === targetDir ||
-		sourceDir.startsWith(targetPrefix) ||
-		targetDir.startsWith(sourcePrefix)
+		resolvedSource === resolvedTarget ||
+		resolvedSource.startsWith(targetPrefix) ||
+		resolvedTarget.startsWith(sourcePrefix)
 	) {
 		throw new Error(
 			"Resume source and blog target directories must be separate",
 		);
 	}
+}
+
+export function hasRootAbsoluteResumeUrls(html) {
+	if (typeof html !== "string") return false;
+	// Quoted or unquoted src/href/poster/srcset starting with single leading '/'
+	if (/\b(?:src|href|poster|srcset)\s*=\s*(?:["']\s*\/(?!\/)|\/(?!\/))/i.test(html)) {
+		return true;
+	}
+	// Additional root-absolute candidates inside multi-entry srcset="a.png 1x, /b.png 2x"
+	const srcsetRe = /\bsrcset\s*=\s*["']([^"']+)["']/gi;
+	for (const match of html.matchAll(srcsetRe)) {
+		const candidates = match[1].split(",");
+		for (const candidate of candidates) {
+			if (/^\s*\/(?!\/)/.test(candidate)) return true;
+		}
+	}
+	// Inline CSS url(/...) or url("/...")
+	if (/url\(\s*["']?\/(?!\/)/i.test(html)) {
+		return true;
+	}
+	return false;
 }
 
 async function collectFiles(rootDir, currentDir = rootDir) {
@@ -103,7 +130,7 @@ export async function embedResume({ resumeRoot = resolveResumeRoot() } = {}) {
 	}
 
 	const indexHtml = await readFile(resolve(sourceDir, "index.html"), "utf8");
-	if (/\b(?:src|href)=["']\/(?!\/)/.test(indexHtml)) {
+	if (hasRootAbsoluteResumeUrls(indexHtml)) {
 		throw new Error(
 			"Résumé build contains root-absolute asset URLs and is unsafe at /resume/",
 		);

@@ -36,9 +36,9 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	 * ],
 	 */
 	src: {
-		// 桌面 / 移动统一使用月球横幅（勿用 d1-d6 等模板文件名，避免主题更新覆盖）
+		// 桌面 / 移动共用同一张月球横幅，避免重复打包相同源图
 		desktop: "assets/images/DesktopWallpaper/banner-moon.jpg",
-		mobile: "assets/images/MobileWallpaper/banner-moon.jpg",
+		mobile: "assets/images/DesktopWallpaper/banner-moon.jpg",
 		// 背景视频已关闭
 		playerUrl: [],
 	},

@@ -11,46 +11,32 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
-import { pluginLanguageLogo } from "ec-lang-logo"; /* Language Logo */
-import { pluginCollapsible } from "expressive-code-collapsible"; /* Collapsible */
-import { pluginLanguageBadge } from "expressive-code-language-badge"; /* Language Badge */
-import katex from "katex";
-import "katex/dist/contrib/mhchem.mjs"; // 加载 mhchem 扩展
+import { pluginLanguageLogo } from "ec-lang-logo";
+import { pluginCollapsible } from "expressive-code-collapsible";
+import { pluginLanguageBadge } from "expressive-code-language-badge";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeCallouts from "rehype-callouts";
-import rehypeCodeGroup from "rehype-code-group"; /* Tab 代码块 */
-import rehypeComponents from "rehype-components"; /* Render the custom directive content */
-import rehypeKatex from "rehype-katex";
+import rehypeCodeGroup from "rehype-code-group";
 import rehypeSlug from "rehype-slug";
 import remarkAdmonitionToBlockquoteCallout from "remark-admonition-to-blockquote-callout";
-import remarkDirective from "remark-directive"; /* Handle directives */
-import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
 import {
 	expressiveCodeConfig,
 	fontConfig,
 	fontsList,
 	mermaidConfig,
-	plantumlConfig,
 	siteConfig,
 } from "./src/config";
 import I18nKey from "./src/i18n/i18nKey";
 import { i18n } from "./src/i18n/translation";
-import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { rehypeDiagramPanZoom } from "./src/plugins/rehype-diagram-panzoom.mjs";
 import rehypeEmailProtection from "./src/plugins/rehype-email-protection.mjs";
 import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
 import rehypeFigure from "./src/plugins/rehype-figure.mjs";
-import rehypeImageReferrerPolicy from "./src/plugins/rehype-image-referrerpolicy.mjs";
 import { rehypeMermaid } from "./src/plugins/rehype-mermaid.mjs";
-import { rehypePlantuml } from "./src/plugins/rehype-plantuml.mjs";
-import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
-import { remarkImageGrid } from "./src/plugins/remark-image-grid.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
-import { remarkPlantuml } from "./src/plugins/remark-plantuml.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
-import { remarkWikiLink } from "./src/plugins/remark-wiki-link.js";
 import { collectUsedFontCssVars } from "./src/utils/fontHelper";
 
 if (process.env.NODE_ENV === "development") {
@@ -63,63 +49,185 @@ const adapter = process.env.CF_WORKERS
 		})
 	: undefined;
 
-// https://astro.build/config
+// 精确声明实际使用的图标白名单，将 .astro/icon.d.ts 从 1.75 MB 缩减至 ~4 KB，
+// 并由属性测试强制校验 src/ 中所有 <Icon> 引用均被覆盖。
+export const ICON_INCLUDE = {
+	"fa7-brands": [
+		"alipay",
+		"creative-commons",
+		"creative-commons-pd",
+		"creative-commons-zero",
+		"github",
+		"node-js",
+		"osi",
+		"weixin",
+	],
+	"fa7-regular": ["address-card", "copyright"],
+	"fa7-solid": [
+		"arrow-right",
+		"arrow-rotate-left",
+		"arrow-up-right-from-square",
+		"chevron-left",
+		"chevron-right",
+		"envelope",
+		"rss",
+		"xmark",
+	],
+	"material-symbols": [
+		"airwave-rounded",
+		"archive",
+		"arrow-back-rounded",
+		"arrow-drop-down-rounded",
+		"arrow-forward-rounded",
+		"article",
+		"article-outline",
+		"auto-stories",
+		"badge-outline",
+		"book-2-outline-rounded",
+		"border-outer-rounded",
+		"brightness-auto-outline-rounded",
+		"build-outline",
+		"calendar-clock-outline",
+		"calendar-month-rounded",
+		"calendar-today-outline-rounded",
+		"calendar-today-rounded",
+		"chat",
+		"chat-bubble-outline-rounded",
+		"check",
+		"check-circle",
+		"chevron-left-rounded",
+		"chevron-right-rounded",
+		"close",
+		"close-fullscreen-rounded",
+		"cloud-outline",
+		"computer-outline",
+		"copyright-outline",
+		"dark-mode-outline-rounded",
+		"database",
+		"deployed-code-outline",
+		"download",
+		"dynamic-feed-rounded",
+		"edit-calendar-outline-rounded",
+		"emoji-people-rounded",
+		"error-outline",
+		"expand-more-rounded",
+		"favorite",
+		"folder-off",
+		"folder-open",
+		"folder-open-rounded",
+		"folder-outline",
+		"format-list-bulleted",
+		"format-quote-rounded",
+		"forum-rounded",
+		"full-coverage-outline-rounded",
+		"gradient",
+		"group",
+		"help-outline",
+		"hide-image-outline",
+		"history-rounded",
+		"home",
+		"home-outline-rounded",
+		"home-pin-outline",
+		"hub-outline",
+		"image-outline",
+		"info",
+		"info-outline",
+		"keyboard-arrow-down-rounded",
+		"keyboard-arrow-up-rounded",
+		"label-outline",
+		"language",
+		"link",
+		"link-2-rounded",
+		"live-tv",
+		"location-on-rounded",
+		"menu-book",
+		"menu-book-rounded",
+		"menu-rounded",
+		"more-horiz",
+		"movie",
+		"movie-filter",
+		"music-note-rounded",
+		"notes-rounded",
+		"palette",
+		"palette-outline",
+		"pause-rounded",
+		"person",
+		"photo-library",
+		"pinboard",
+		"play-arrow-rounded",
+		"push-pin",
+		"radar",
+		"recommend",
+		"repeat-one-rounded",
+		"repeat-rounded",
+		"rocket-launch-outline",
+		"rss-feed",
+		"schedule",
+		"schedule-outline-rounded",
+		"search",
+		"search-off",
+		"search-rounded",
+		"sentiment-sad",
+		"settings",
+		"share",
+		"shuffle-rounded",
+		"signpost",
+		"skip-next-rounded",
+		"skip-previous-rounded",
+		"star",
+		"tag-rounded",
+		"text-ad-outline-rounded",
+		"titlecase-rounded",
+		"visibility-outline-rounded",
+		"volume-off-rounded",
+		"volume-up-rounded",
+		"wallpaper",
+		"wb-sunny-outline-rounded",
+		"zoom-in-rounded",
+	],
+	mdi: ["clover", "playlist-music"],
+	mingcute: ["comment-line", "heartbeat-line"],
+	"simple-icons": ["afdian", "kofi", "pnpm"],
+	"svg-spinners": ["ring-resize"],
+};
+
 export default defineConfig({
 	site: siteConfig.site_url,
-
 	base: "/",
 	trailingSlash: "always",
 
-	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
 	fonts: (() => {
-		// 禁用字体功能时直接返回空数组，跳过 Astro Font API 集成
 		if (!fontConfig.enable) return [];
-
 		const used = collectUsedFontCssVars(fontConfig);
+		const providerMap = {
+			google: fontProviders.google,
+			fontsource: fontProviders.fontsource,
+			local: fontProviders.local,
+			bunny: fontProviders.bunny,
+			fontshare: fontProviders.fontshare,
+			npm: fontProviders.npm,
+		};
 		return fontsList
 			.filter((f) => used.has(f.cssVariable))
 			.map((f) => {
-				let provider;
-				switch (f.provider) {
-					case "google":
-						provider = fontProviders.google();
-						break;
-					case "fontsource":
-						provider = fontProviders.fontsource();
-						break;
-					case "local":
-						provider = fontProviders.local();
-						break;
-					case "bunny":
-						provider = fontProviders.bunny();
-						break;
-					case "fontshare":
-						provider = fontProviders.fontshare();
-						break;
-					case "npm":
-						provider = fontProviders.npm();
-						break;
-					default:
-						provider = f.provider;
-				}
-				return { ...f, provider };
+				const factory =
+					typeof f.provider === "string"
+						? providerMap[f.provider]
+						: undefined;
+				return { ...f, provider: factory ? factory() : f.provider };
 			});
 	})(),
 
 	adapter,
 
-	// 图像优化配置
 	image: {
-		// 组件可自行传入 layout/widths；这里只控制 Markdown 正文图片
 		layout: "none",
 	},
 
 	integrations: [
 		swup({
 			theme: false,
-			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
-			// the default value `transition-` cause transition delay
-			// when the Tailwind class `transition-all` is used
+			animationClass: "transition-swup-",
 			containers: [
 				"#banner-overlay-container",
 				"#banner-dim-container",
@@ -130,40 +238,26 @@ export default defineConfig({
 			],
 			smoothScrolling: false,
 			cache: true,
-			preload: true,
+			preload: { hover: true, visible: false },
 			accessibility: true,
 			updateHead: true,
 			updateBodyClass: false,
 			globalInstance: true,
-			// 滚动相关配置优化
 			resolveUrl: (url) => url,
 			animateHistoryBrowsing: false,
-			skipPopStateHandling: (event) => {
-				// 跳过锚点链接的处理，让浏览器原生处理
-				return event.state?.url?.includes("#");
-			},
+			skipPopStateHandling: (event) => Boolean(event.state?.url?.includes("#")),
 		}),
 		icon({
-			include: {
-				"material-symbols": ["*"],
-				"fa7-brands": ["*"],
-				"fa7-regular": ["*"],
-				"fa7-solid": ["*"],
-				"simple-icons": ["*"],
-				mdi: ["*"],
-				mingcute: ["*"],
-			},
+			include: ICON_INCLUDE,
 		}),
 		expressiveCode({
 			themes: [expressiveCodeConfig.darkTheme, expressiveCodeConfig.lightTheme],
 			useDarkModeMediaQuery: false,
 			themeCssSelector: (theme) => `[data-theme='${theme.name}']`,
 			plugins: [
-				// pluginLanguageBadge 配置 - 从expressiveCodeConfig读取设置
 				...(expressiveCodeConfig.pluginLanguageBadge?.enable === true
 					? [pluginLanguageBadge()]
 					: []),
-				// pluginLanguageLogo 配置 - 从expressiveCodeConfig读取设置
 				...(expressiveCodeConfig.pluginLanguageLogo?.enable === true
 					? [
 							pluginLanguageLogo({
@@ -175,7 +269,6 @@ export default defineConfig({
 					: []),
 				pluginCollapsibleSections(),
 				pluginLineNumbers(),
-				// pluginCollapsible 配置 - 从expressiveCodeConfig读取设置，使用i18n文本
 				...(expressiveCodeConfig.pluginCollapsible?.enable === true
 					? [
 							pluginCollapsible({
@@ -197,9 +290,7 @@ export default defineConfig({
 			defaultProps: {
 				wrap: false,
 				overridesByLang: {
-					shellsession: {
-						showLineNumbers: false,
-					},
+					shellsession: { showLineNumbers: false },
 				},
 			},
 			styleOverrides: {
@@ -209,11 +300,7 @@ export default defineConfig({
 					"var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
 				codeLineHeight: "1.5rem",
 				frames: {},
-				textMarkers: {
-					delHue: 0,
-					insHue: 180,
-					markHue: 250,
-				},
+				textMarkers: { delHue: 0, insHue: 180, markHue: 250 },
 				languageBadge: {
 					fontSize: "0.75rem",
 					fontWeight: "bold",
@@ -223,44 +310,24 @@ export default defineConfig({
 					borderColor: "transparent",
 				},
 			},
-			frames: {
-				// 保留原生复制按钮，外观由 src/styles/expressive-code.css 覆盖成主题风格
-				showCopyToClipboardButton: true,
-			},
+			frames: { showCopyToClipboardButton: true },
 		}),
 		svelte(),
 		sitemap({
 			filter: (page) => {
-				// 根据页面开关配置过滤sitemap
-				const url = new URL(page);
-				const pathname = url.pathname;
-				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) {
+				const pathname = new URL(page).pathname;
+				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) return false;
+				if (pathname === "/sponsor/" && !siteConfig.pages.sponsor) return false;
+				if (pathname === "/guestbook/" && !siteConfig.pages.guestbook)
 					return false;
-				}
-				if (pathname === "/friends/" && !siteConfig.pages.friends) {
-					return false;
-				}
-				if (pathname === "/sponsor/" && !siteConfig.pages.sponsor) {
-					return false;
-				}
-				if (pathname === "/guestbook/" && !siteConfig.pages.guestbook) {
-					return false;
-				}
-				if (pathname === "/reading/" && !siteConfig.pages.bangumi) {
-					return false;
-				}
-				if (pathname === "/gallery/" && !siteConfig.pages.gallery) {
-					return false;
-				}
-				if (pathname === "/movies/" && !siteConfig.pages.anime) {
-					return false;
-				}
-
+				if (pathname === "/reading/" && !siteConfig.pages.bangumi) return false;
+				if (pathname === "/movies/" && !siteConfig.pages.anime) return false;
 				return true;
 			},
 		}),
 		mdx(),
 	],
+
 	markdown: {
 		processor: unified({
 			remarkPlugins: [
@@ -268,47 +335,25 @@ export default defineConfig({
 				false
 					? [remarkAdmonitionToBlockquoteCallout]
 					: []),
-				remarkMath,
 				remarkReadingTime,
-				remarkWikiLink,
-				remarkImageGrid,
 				remarkExcerpt,
-				remarkDirective,
 				remarkSectionize,
-				parseDirectiveNode,
 				remarkMermaid,
-				[remarkPlantuml, plantumlConfig],
 			],
 			rehypePlugins: [
-				[rehypeKatex, { katex }],
 				[rehypeCallouts, { theme: siteConfig.post.rehypeCallouts.theme }],
 				rehypeSlug,
 				rehypeCodeGroup,
 				[rehypeMermaid, mermaidConfig],
-				rehypePlantuml,
 				rehypeDiagramPanZoom,
 				rehypeFigure,
-				[
-					rehypeImageReferrerPolicy,
-					{ domains: siteConfig.imageOptimization?.noReferrerDomains || [] },
-				],
 				[rehypeExternalLinks, { siteUrl: siteConfig.site_url }],
-				[rehypeEmailProtection, { method: "base64" }], // 邮箱保护插件，支持 'base64' 或 'rot13'
-				[
-					rehypeComponents,
-					{
-						components: {
-							github: GithubCardComponent,
-						},
-					},
-				],
+				[rehypeEmailProtection, { method: "base64" }],
 				[
 					rehypeAutolinkHeadings,
 					{
 						behavior: "append",
-						properties: {
-							className: ["anchor"],
-						},
+						properties: { className: ["anchor"] },
 						content: {
 							type: "element",
 							tagName: "span",
@@ -316,18 +361,14 @@ export default defineConfig({
 								className: ["anchor-icon"],
 								"data-pagefind-ignore": true,
 							},
-							children: [
-								{
-									type: "text",
-									value: "#",
-								},
-							],
+							children: [{ type: "text", value: "#" }],
 						},
 					},
 				],
 			],
 		}),
 	},
+
 	vite: {
 		plugins: [tailwindcss()],
 		server: {
@@ -341,22 +382,14 @@ export default defineConfig({
 			},
 		},
 		build: {
-			// l2d-widget ships as one pre-bundled optional module (~665 kB). It is
-			// isolated from the other client code and is not referenced while the
-			// Live2D feature flag is disabled, so 700 kB is the honest single-chunk
-			// budget; any chunk beyond it remains a build warning.
-			chunkSizeWarningLimit: 700,
 			minify: "esbuild",
 			esbuildOptions: {
 				minify: true,
-				// 删除 debugger 语句；console.log / console.debug 无副作用，未使用返回值时会被 dead code elimination 移除，
-				// console.warn / console.error 保留，确保生产环境出错时仍有日志可查
 				drop: ["debugger"],
 				pure: ["console.log", "console.debug"],
 			},
 			rollupOptions: {
 				onwarn(warning, warn) {
-					// temporarily suppress this warning
 					if (
 						warning.message.includes("is dynamically imported by") &&
 						warning.message.includes("but also statically imported by")
@@ -366,7 +399,6 @@ export default defineConfig({
 					warn(warning);
 				},
 			},
-			// CSS 优化
 			cssCodeSplit: true,
 			cssMinify: "esbuild",
 			assetsInlineLimit: 4096,

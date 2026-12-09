@@ -88,6 +88,7 @@ async function wereadRequest(
 }
 
 function mapBook(raw: Record<string, unknown>): WereadBook {
+	const rawTime = Number(raw.readUpdateTime ?? raw.updateTime ?? 0);
 	return {
 		bookId: String(raw.bookId ?? ""),
 		title: String(raw.title ?? "未命名"),
@@ -96,14 +97,14 @@ function mapBook(raw: Record<string, unknown>): WereadBook {
 		category: String(raw.category ?? ""),
 		finishReading: Number(raw.finishReading) === 1,
 		secret: Number(raw.secret) === 1,
-		readUpdateTime: Number(raw.readUpdateTime ?? raw.updateTime ?? 0),
+		readUpdateTime: Number.isFinite(rawTime) ? rawTime : 0,
 		deepLink: String(raw.deepLink ?? ""),
 	};
 }
 
 /** 总秒数 → 可读时长 */
 export function formatReadDuration(totalSec: number): string {
-	if (!totalSec || totalSec <= 0) return "0 分钟";
+	if (!Number.isFinite(totalSec) || totalSec <= 0) return "0 分钟";
 	const hours = Math.floor(totalSec / 3600);
 	const minutes = Math.floor((totalSec % 3600) / 60);
 	if (hours <= 0) return `${minutes} 分钟`;
@@ -143,7 +144,11 @@ export async function fetchWereadReadingData(): Promise<WereadReadingData> {
 		const books = rawBooks
 			.map(mapBook)
 			.filter((b) => b.bookId && !b.secret)
-			.sort((a, b) => b.readUpdateTime - a.readUpdateTime);
+			.sort(
+				(a, b) =>
+					b.readUpdateTime - a.readUpdateTime ||
+					a.bookId.localeCompare(b.bookId),
+			);
 
 		const finished = books.filter((b) => b.finishReading);
 		const reading = books.filter((b) => !b.finishReading);

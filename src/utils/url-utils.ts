@@ -1,66 +1,69 @@
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 
-/**
- * 移除文件扩展名（.md, .mdx, .markdown）
- * 用于将 Astro v5 Content Layer API 的 id 转换为 URL 友好的 slug
- */
+const EXTERNAL_SCHEME_RE = /^(?:https?:\/\/|\/\/|mailto:|tel:|data:|#)/i;
+
 export function removeFileExtension(id: string): string {
 	return id.replace(/\.(md|mdx|markdown)$/i, "");
 }
 
-export function pathsEqual(path1: string, path2: string): boolean {
-	const normalizedPath1 = path1.replace(/^\/|\/$/g, "").toLowerCase();
-	const normalizedPath2 = path2.replace(/^\/|\/$/g, "").toLowerCase();
-	return normalizedPath1 === normalizedPath2;
+export function normalizePathname(raw: string): string {
+	const withoutHash = raw.split("#", 1)[0] ?? "";
+	const withoutQuery = withoutHash.split("?", 1)[0] ?? "";
+	return withoutQuery
+		.replace(/\/+/g, "/")
+		.replace(/^\/+|\/+$/g, "")
+		.toLowerCase();
 }
 
-/**
- * 智能拼接URL，正确处理网络URL和本地路径
- */
-function joinUrl(...parts: string[]): string {
-	// 如果第一个部分是网络URL，直接返回拼接后的结果（不处理协议头的//）
-	if (
-		parts[0]?.startsWith("http://") ||
-		parts[0]?.startsWith("https://") ||
-		parts[0]?.startsWith("//")
-	) {
-		return parts.join("").replace(/(?<!:)\/+/g, "/");
-	}
+export function pathsEqual(path1: string, path2: string): boolean {
+	return normalizePathname(path1) === normalizePathname(path2);
+}
 
-	// 本地路径正常拼接
-	const joined = parts.join("/");
-	return joined.replace(/\/+/g, "/");
+export function joinUrl(...parts: string[]): string {
+	const first = parts[0] ?? "";
+	if (/^https?:\/\//i.test(first)) {
+		const idx = first.indexOf("://");
+		const scheme = first.slice(0, idx + 3);
+		const rest = [first.slice(idx + 3), ...parts.slice(1)]
+			.join("/")
+			.replace(/\/+/g, "/");
+		return `${scheme}${rest}`;
+	}
+	if (first.startsWith("//")) {
+		const rest = [first.slice(2), ...parts.slice(1)]
+			.join("/")
+			.replace(/\/+/g, "/");
+		return `//${rest}`;
+	}
+	return parts.join("/").replace(/\/+/g, "/");
 }
 
 export function getPostUrlBySlug(slug: string): string {
-	// 移除文件扩展名（如 .md, .mdx 等）
-	const slugWithoutExt = removeFileExtension(slug);
-	return url(`/posts/${slugWithoutExt}/`);
+	return url(`/posts/${removeFileExtension(slug)}/`);
 }
 
 export function getTagUrl(tag: string): string {
-	if (!tag) return url("/archive/");
-	return url(`/archive/?tag=${encodeURIComponent(tag.trim())}`);
+	const trimmed = tag.trim();
+	if (!trimmed) return url("/archive/");
+	return url(`/archive/?tag=${encodeURIComponent(trimmed)}`);
 }
 
 export function getCategoryUrl(category: string | null): string {
+	const trimmed = category?.trim() ?? "";
 	if (
-		!category ||
-		category.trim() === "" ||
-		category.trim().toLowerCase() === i18n(I18nKey.uncategorized).toLowerCase()
-	)
+		!trimmed ||
+		trimmed.toLowerCase() === i18n(I18nKey.uncategorized).toLowerCase()
+	) {
 		return url("/archive/?uncategorized=true");
-	return url(`/archive/?category=${encodeURIComponent(category.trim())}`);
+	}
+	return url(`/archive/?category=${encodeURIComponent(trimmed)}`);
 }
 
 export function getDir(path: string): string {
-	// 移除文件扩展名
 	const pathWithoutExt = removeFileExtension(path);
 	const lastSlashIndex = pathWithoutExt.lastIndexOf("/");
-	if (lastSlashIndex < 0) {
-		return "/";
-	}
+	if (lastSlashIndex < 0) return "/";
 	return pathWithoutExt.substring(0, lastSlashIndex + 1);
 }
 
@@ -73,15 +76,12 @@ export function getSearchUrl(query: string): string {
 }
 
 export function url(path: string): string {
-	// 关键修复：如果是网络URL，直接返回原地址
-	if (
-		path.startsWith("http://") ||
-		path.startsWith("https://") ||
-		path.startsWith("//")
-	) {
+	if (EXTERNAL_SCHEME_RE.test(path)) {
 		return path;
 	}
-
-	// 只有本地相对路径才添加BASE_URL
-	return joinUrl("", import.meta.env.BASE_URL, path);
+	const base =
+		typeof import.meta !== "undefined" && import.meta.env?.BASE_URL
+			? import.meta.env.BASE_URL
+			: "/";
+	return joinUrl("", base, path);
 }

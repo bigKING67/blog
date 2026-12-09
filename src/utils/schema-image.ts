@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/siteConfig";
 import { url } from "./url-utils";
 
 const projectImages = import.meta.glob<ImageMetadata>(
-	"/src/**/*.{png,jpg,jpeg,webp,avif,gif,svg}",
+	"/src/assets/**/*.{png,jpg,jpeg,webp,avif,gif,svg}",
 	{ import: "default" },
 );
 
@@ -18,14 +18,7 @@ async function loadLocalImage(
 		.normalize(path.join(basePath || "", relativePath))
 		.replace(/\\/g, "/");
 	const loader = projectImages[`/src/${fullPath}`];
-
-	if (!loader) {
-		console.warn(
-			`[schema-image] Image not found: /src/${fullPath} (src="${src}", basePath="${basePath}")`,
-		);
-		return null;
-	}
-
+	if (!loader) return null;
 	return loader();
 }
 
@@ -35,23 +28,25 @@ export async function toAbsoluteImageInfo(
 	base: URL | string,
 ): Promise<{ url: string; width?: number; height?: number } | null> {
 	if (!src) return null;
-
-	if (src.startsWith("http://") || src.startsWith("https://")) {
-		return { url: src };
-	}
+	if (/^https?:\/\//i.test(src)) return { url: src };
 	if (src.startsWith("//")) {
-		return { url: new URL(src, base).toString() };
+		try {
+			return { url: new URL(src, base).toString() };
+		} catch {
+			return null;
+		}
 	}
-	if (src.startsWith("data:")) {
-		return { url: src };
-	}
+	if (/^data:/i.test(src)) return { url: src };
 	if (src.startsWith("/")) {
-		return { url: new URL(url(src), base).toString() };
+		try {
+			return { url: new URL(url(src), base).toString() };
+		} catch {
+			return null;
+		}
 	}
 
 	const image = await loadLocalImage(src, basePath);
 	if (!image) return null;
-
 	return {
 		url: new URL(url(image.src), base).toString(),
 		width: image.width,

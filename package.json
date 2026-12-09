@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "check": "astro check",
-    "build": "tsx scripts/generate-lqips.ts && astro build && tsx scripts/subset-fonts.ts && pagefind --site dist",
+    "build": "node scripts/generate-lqips.mjs && astro build && node scripts/subset-fonts.mjs && pagefind --site dist",
     "build:pages": "node scripts/build-pages.mjs",
     "build:with-resume": "node scripts/build-with-resume.mjs",
     "embed:resume": "node scripts/embed-resume.mjs",
@@ -19,7 +19,8 @@
     "format": "biome format --write ./src",
     "lint": "biome check --write ./src",
     "preinstall": "node -e \"const p = process.env.npm_execpath || ''; if (!p.includes('pnpm')) { console.error('Use pnpm to install dependencies.'); process.exit(1); }\"",
-    "lqips": "tsx scripts/generate-lqips.ts",
+    "lqips": "node scripts/generate-lqips.mjs",
+    "test": "node --test tests/*.test.mjs",
     "validate:ai": "tsx scripts/validate-ai-content.ts"
   },
   "dependencies": {
