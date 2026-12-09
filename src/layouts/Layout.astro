@@ -303,6 +303,7 @@ const authorUrl =
 		syncWallpaperLayout,
 	} from "@/utils/setting-utils";
 	import { pathsEqual, url } from "@/utils/url-utils";
+	import { walineController } from "@/utils/waline-lifecycle";
 
 	const stickyNavbar = siteConfig.navbar.stickyNavbar ?? false;
 	const noReferrerDomains = siteConfig.imageOptimization?.noReferrerDomains ?? [];
@@ -457,6 +458,7 @@ const authorUrl =
 		);
 
 		window.swup.hooks.on("visit:start", (visit: { to: { url: string }; animation?: { animate: boolean } }) => {
+			walineController.unmount();
 			if (document.hidden && visit.animation) {
 				visit.animation.animate = false;
 			}
@@ -481,6 +483,7 @@ const authorUrl =
 			initImageLoadFadeIn();
 			const toc = document.querySelector("table-of-contents") as (HTMLElement & { init?: () => void }) | null;
 			toc?.init?.();
+			void walineController.mount();
 		});
 
 		window.swup.hooks.on("page:view", () => {
@@ -552,6 +555,7 @@ const authorUrl =
 		enhanceOverflowContainers();
 		applyNoReferrerFallback();
 		initImageLoadFadeIn();
+		void walineController.mount();
 		onScrollFrame();
 	}
 

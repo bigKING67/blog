@@ -8,6 +8,7 @@ const settingUtils = await import("../src/utils/setting-utils.ts");
 const musicPlayer = await import("../src/scripts/music-player.ts");
 const buildPlatform = await import("../src/utils/build-platform.ts");
 const responsive = await import("../src/utils/responsive-utils.ts");
+const { createWalineController } = await import("../src/utils/waline-lifecycle.ts");
 
 const rehypeFigure = (await import("../src/plugins/rehype-figure.mjs")).default;
 const rehypeExternalLinks = (await import("../src/plugins/rehype-external-links.mjs")).default;
@@ -326,5 +327,110 @@ describe("Rehype markdown pipeline invariants (CE#18, CE#19, CE#20, CE#21, commi
 		assert.ok(!/max-width/i.test(out));
 		assert.ok(out.includes("background: transparent"));
 		assert.ok(out.includes("height: auto"));
+	});
+});
+
+describe("Waline Swup async mount/unmount race invariants (CE#37)", () => {
+	it("never calls init on a detached/stale element and keeps at most 1 live instance across arbitrary async interleavings", async () => {
+		const rngSteps = [];
+		forAll(
+			gen.array(gen.oneOf(["mount", "unmount", "detach", "resolve_oldest", "resolve_newest", "reject_oldest"]), {
+				min: 4,
+				max: 24,
+			}),
+			(ops) => {
+				rngSteps.push(ops);
+			},
+			{ trials: 200, seed: 0x3737 },
+		);
+
+		for (const ops of rngSteps) {
+			let currentEl = null;
+			let liveInstances = 0;
+			let maxLiveInstances = 0;
+			let detachedInitCalls = 0;
+			let reportedErrors = 0;
+			let cssInjections = 0;
+			const pendingResolvers = [];
+
+			const ctrl = createWalineController({
+				getMountEl: () => currentEl,
+				getSearch: () => "",
+				ensureStylesheet: () => {
+					cssInjections += 1;
+				},
+				loadModule: () =>
+					new Promise((resolve, reject) => {
+						pendingResolvers.push({ resolve, reject });
+					}),
+				onError: () => {
+					reportedErrors += 1;
+				},
+			});
+
+			const fakeMod = {
+				init: () => {
+					if (!currentEl || !currentEl.isConnected) {
+						detachedInitCalls += 1;
+						throw new Error("Option 'el' do not match any domElement!");
+					}
+					liveInstances += 1;
+					maxLiveInstances = Math.max(maxLiveInstances, liveInstances);
+					let destroyed = false;
+					return {
+						destroy: () => {
+							if (!destroyed) {
+								destroyed = true;
+								liveInstances -= 1;
+							}
+						},
+					};
+				},
+			};
+
+			const pendingMounts = [];
+			for (const op of ops) {
+				if (op === "mount") {
+					if (currentEl) currentEl.isConnected = false;
+					currentEl = { isConnected: true, dataset: { walineConfig: JSON.stringify({ el: "#waline", path: "/p/" }) } };
+					pendingMounts.push(ctrl.mount());
+				} else if (op === "unmount") {
+					if (currentEl) currentEl.isConnected = false;
+					currentEl = null;
+					ctrl.unmount();
+				} else if (op === "detach") {
+					if (currentEl) currentEl.isConnected = false;
+				} else if (op === "resolve_oldest" && pendingResolvers.length > 0) {
+					pendingResolvers.shift().resolve(fakeMod);
+					await Promise.resolve();
+					await Promise.resolve();
+				} else if (op === "resolve_newest" && pendingResolvers.length > 0) {
+					pendingResolvers.pop().resolve(fakeMod);
+					await Promise.resolve();
+					await Promise.resolve();
+				} else if (op === "reject_oldest" && pendingResolvers.length > 0) {
+					pendingResolvers.shift().reject(new Error("network timeout"));
+					await Promise.resolve();
+					await Promise.resolve();
+				}
+				assert.ok(liveInstances >= 0 && liveInstances <= 1, `Live instances invariant violated: ${liveInstances}`);
+				assert.equal(detachedInitCalls, 0, "init() must never be called when #waline is detached");
+			}
+
+			// Final unmount must leave zero live instances even after all remaining promises settle
+			if (currentEl) currentEl.isConnected = false;
+			currentEl = null;
+			ctrl.unmount();
+			while (pendingResolvers.length > 0) {
+				pendingResolvers.shift().resolve(fakeMod);
+			}
+			await Promise.all(pendingMounts);
+
+			assert.equal(detachedInitCalls, 0);
+			assert.equal(liveInstances, 0);
+			assert.ok(maxLiveInstances <= 1);
+			assert.equal(ctrl.hasActiveInstance(), false);
+			assert.ok(reportedErrors >= 0 && cssInjections >= 0);
+		}
 	});
 });
