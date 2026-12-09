@@ -1313,5 +1313,45 @@
 		"source": "cohere-transcribe-2",
 		"relation": "candidate_for",
 		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "nanolize",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "nanolize",
+		"relation": "reference_for",
+		"target": "review-craft-evaluation"
+	},
+	{
+		"source": "weightspace-theta",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "strands-box",
+		"relation": "reference_for",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "strands-box",
+		"relation": "reference_for",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "agent-controlled-visual-memory",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "agent-controlled-visual-memory",
+		"relation": "informs",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "embeddinggemma-2",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
 	}
 ]
