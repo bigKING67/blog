@@ -1393,5 +1393,55 @@
 		"source": "ideogram-4-6-dev",
 		"relation": "informs",
 		"target": "aios-visual-memory"
+	},
+	{
+		"source": "flux-3-1-video",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "flux-3-1-video",
+		"relation": "reference_for",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "qwen-svg",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "qwen-svg",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "program2video",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "program2video",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "revive-video-memory",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "revive-video-memory",
+		"relation": "informs",
+		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "apple-astra-bench",
+		"relation": "reference_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "apple-astra-bench",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
 	}
 ]
