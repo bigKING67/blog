@@ -1443,5 +1443,55 @@
 		"source": "apple-astra-bench",
 		"relation": "informs",
 		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "gpt-6-3-astra",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "gpt-6-3-astra",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "grafana-gavel-1",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "grafana-gavel-1",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "grafana-o11y-1-flash",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "grafana-o11y-1-flash",
+		"relation": "reference_for",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "short-video-engagement-forecast",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "short-video-engagement-forecast",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "cuga-agent",
+		"relation": "reference_for",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "cuga-agent",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
 	}
 ]
