@@ -1493,5 +1493,55 @@
 		"source": "cuga-agent",
 		"relation": "reference_for",
 		"target": "pi-67-runtime"
+	},
+	{
+		"source": "dexter-1",
+		"relation": "informs",
+		"target": "pi-67-computer-use"
+	},
+	{
+		"source": "dexter-1",
+		"relation": "informs",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "remava",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "remava",
+		"relation": "informs",
+		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "artrl",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "artrl",
+		"relation": "informs",
+		"target": "review-craft-evaluation"
+	},
+	{
+		"source": "ace-music-v1-flash",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "ace-music-v1-flash",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "grog3d",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "grog3d",
+		"relation": "informs",
+		"target": "aios-visual-memory"
 	}
 ]
