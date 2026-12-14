@@ -1543,5 +1543,45 @@
 		"source": "grog3d",
 		"relation": "informs",
 		"target": "aios-visual-memory"
+	},
+	{
+		"source": "efficientstream",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "efficientstream",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "amphionlive",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "amphionlive",
+		"relation": "informs",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "editanimate",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "editanimate",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "hermes-agent",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "hermes-agent",
+		"relation": "informs",
+		"target": "pi-67-context-memory"
 	}
 ]
