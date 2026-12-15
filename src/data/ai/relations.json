@@ -1583,5 +1583,55 @@
 		"source": "hermes-agent",
 		"relation": "informs",
 		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "deepseek-v4-1-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "deepseek-v4-1-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-computer-use"
+	},
+	{
+		"source": "agentic-resource-discovery",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "agentic-resource-discovery",
+		"relation": "informs",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "beyond-recall",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "beyond-recall",
+		"relation": "informs",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "amasa2va",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "amasa2va",
+		"relation": "informs",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "qwen-code",
+		"relation": "reference_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "qwen-code",
+		"relation": "informs",
+		"target": "aios-agent-workspace"
 	}
 ]
