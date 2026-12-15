@@ -3,7 +3,7 @@ name: DeepSeek Harness
 kind: project
 summary: Coding Agent Harness，重点关注 Worktree、Session State、Working Directory 与远程执行。
 firstSeen: 2026-10-12
-updated: 2026-11-07
+updated: 2026-12-15
 status: research
 tags: [agent-harness, worktree, remote-runtime]
 officialUrl: "https://www.deepseek.com/en/harness/"
@@ -12,7 +12,7 @@ paperUrl: ""
 relevancePi67: 95
 relevanceAios: 84
 maturity: 65
-related: [dsh-superagent-prototype]
+related: [dsh-superagent-prototype, deepseek-v4-1-flash]
 timeline:
   - date: 2026-10-12
     title: 首次进入 AI 简报 / 技术研究
@@ -26,6 +26,10 @@ timeline:
     title: 关联 dsh-superagent 公开研究原型
     summary: DeepSeek Harness 团队发布 GitHub/飞书事件驱动的单仓库主动式 Coding Agent 原型；仅供研究参考，不能据此提升 Harness 整体成熟度或宣称官方正式产品。
     status: research
+  - date: 2026-12-14
+    title: "1214 模型与 Computer Use 集成"
+    summary: "官方指南记录 DSH 内置 Computer Use 插件默认关闭，支持 Windows 与 macOS 授权操作。该能力依赖模型、宿主与实际权限；保留既有成熟度，未独立验证安全性。"
+    status: research
 sources:
   - title: "DeepSeek Harness official page"
     url: "https://www.deepseek.com/en/harness/"
@@ -34,6 +38,11 @@ sources:
   - title: "DeepSeek dsh-superagent research prototype"
     url: "https://github.com/deepseek-ai/dsh-superagent-prototype"
     published: "2026-10-31"
+  - title: "官方 Computer Use 指南"
+    url: "https://api-docs.deepseek.com/guides/computer_use/"
+  - title: "1214 官方发布"
+    url: "https://api-docs.deepseek.com/news/news261214/"
+    published: "2026-12-14"
 ---
 
 ## 历史导入说明
