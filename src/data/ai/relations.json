@@ -1633,5 +1633,55 @@
 		"source": "qwen-code",
 		"relation": "informs",
 		"target": "aios-agent-workspace"
+	},
+	{
+		"source": "hidream-api-world",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "hidream-api-world",
+		"relation": "informs",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "diffusers-js",
+		"relation": "informs",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "diffusers-js",
+		"relation": "informs",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "ibm-programmatic-inference",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "ibm-programmatic-inference",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "openai-skydive",
+		"relation": "informs",
+		"target": "pi-67-computer-use"
+	},
+	{
+		"source": "openai-skydive",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "gradium-phonon-small",
+		"relation": "informs",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "gradium-phonon-small",
+		"relation": "informs",
+		"target": "aios-creative-engine"
 	}
 ]
