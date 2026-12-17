@@ -1683,5 +1683,50 @@
 		"source": "gradium-phonon-small",
 		"relation": "informs",
 		"target": "aios-creative-engine"
+	},
+	{
+		"source": "gemini-decision-2",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "gemini-decision-2",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "nemotron-3-5-decision",
+		"relation": "informs",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "nemotron-3-5-decision",
+		"relation": "informs",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "videoledger",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "videoledger",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "gcpu",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "gcpu",
+		"relation": "informs",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "gemini-decision-2",
+		"relation": "informs",
+		"target": "gemini-decision-1"
 	}
 ]
