@@ -3,7 +3,7 @@ name: Pi Coding Agent
 kind: project
 summary: 开源 Coding Agent 与可扩展 Agent Harness，近期 v1.4.0 改进多模态分类、会话压缩、Codemode 并发和 Windows 兼容性。
 firstSeen: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-18
 status: research
 tags: [coding-agent, agent-harness, context-engineering, session, cross-platform]
 officialUrl: "https://pi.dev/"
@@ -12,7 +12,7 @@ paperUrl: ""
 relevancePi67: 99
 relevanceAios: 61
 maturity: 87
-related: [goose]
+related: [goose, oppi]
 timeline:
   - date: 2026-10-21
     title: Pi v1.4.0 发布
@@ -21,7 +21,14 @@ timeline:
     title: 首次纳入 AI Radar 长期跟踪
     summary: 依据官方版本记录建立项目实体，维持 RESEARCH；工程成熟度代表已有可评测代码与版本迭代，不代表目标产品已完成集成验证。
     status: research
+  - date: 2026-12-17
+    title: "Harness Hub 第三方 Oppi 扩展"
+    summary: "公开扩展通过工具反馈及系统提示优化 Pi；作者使用同一排行榜轨迹进行设计，未做严格留出验证。并非 Pi 核心版本发布，保留原成熟度。"
+    status: research
 sources:
+  - title: "Harness Hub: Oppi"
+    url: "https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har"
+    published: "2026-12-17"
   - title: "Pi v1.4.0 official release"
     url: "https://github.com/earendil-works/pi/releases/tag/v1.4.0"
     published: "2026-10-21"

@@ -1728,5 +1728,70 @@
 		"source": "gemini-decision-2",
 		"relation": "informs",
 		"target": "gemini-decision-1"
+	},
+	{
+		"source": "oppi",
+		"relation": "informs",
+		"target": "pi-coding-agent"
+	},
+	{
+		"source": "oppi",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "oppi",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "smolswarm-9b",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "smolswarm-9b",
+		"relation": "candidate_for",
+		"target": "aios-team-collaboration"
+	},
+	{
+		"source": "perplexity-hydra-1-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-deep-research"
+	},
+	{
+		"source": "perplexity-hydra-1-flash",
+		"relation": "informs",
+		"target": "smolswarm-9b"
+	},
+	{
+		"source": "granite-switch-4-1",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "granite-switch-4-1",
+		"relation": "informs",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "meta-muse-image-2",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "meta-muse-video-2",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "meta-muse-video-2",
+		"relation": "informs",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "meta-muse-video-2",
+		"relation": "informs",
+		"target": "meta-muse-image-2"
 	}
 ]
