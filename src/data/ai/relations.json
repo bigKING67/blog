@@ -1793,5 +1793,65 @@
 		"source": "meta-muse-video-2",
 		"relation": "informs",
 		"target": "meta-muse-image-2"
+	},
+	{
+		"source": "mistral-5-nano",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "mistral-5-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "mistral-5-flash",
+		"relation": "informs",
+		"target": "mistral-large-4"
+	},
+	{
+		"source": "inkling-interaction",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "inkling-interaction",
+		"relation": "informs",
+		"target": "aios-agent-workspace"
+	},
+	{
+		"source": "inkling-interaction",
+		"relation": "informs",
+		"target": "openai-skydive"
+	},
+	{
+		"source": "qwen4-35b-a3b-pi-adapted",
+		"relation": "informs",
+		"target": "qwen4-35b-a3b"
+	},
+	{
+		"source": "qwen4-35b-a3b-pi-adapted",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "tazo-decision-v1",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "tazo-decision-v1",
+		"relation": "candidate_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "kling-4-5-preview",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "kling-4-5-preview",
+		"relation": "informs",
+		"target": "aios-visual-memory"
 	}
 ]
