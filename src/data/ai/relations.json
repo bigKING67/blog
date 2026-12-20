@@ -1853,5 +1853,55 @@
 		"source": "kling-4-5-preview",
 		"relation": "informs",
 		"target": "aios-visual-memory"
+	},
+	{
+		"source": "chatgpt-for-marketing",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "chatgpt-for-marketing",
+		"relation": "informs",
+		"target": "aios-agent-workspace"
+	},
+	{
+		"source": "intellect-4",
+		"relation": "informs",
+		"target": "prime-agent"
+	},
+	{
+		"source": "intellect-4",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "intellect-4",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "muse-glimmer-1-5",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "muse-glimmer-1-5",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "lyria-4",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "molmo3",
+		"relation": "informs",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "prime-agent",
+		"relation": "informs",
+		"target": "pi-67-context-engine"
 	}
 ]
