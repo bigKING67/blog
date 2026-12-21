@@ -1903,5 +1903,55 @@
 		"source": "prime-agent",
 		"relation": "informs",
 		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "gpt-live-1-2",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "gpt-live-1-2",
+		"relation": "informs",
+		"target": "aios-agent-workspace"
+	},
+	{
+		"source": "gemini-helium",
+		"relation": "informs",
+		"target": "gemini-4-hydrogen"
+	},
+	{
+		"source": "gemini-helium",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "gemini-helium",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "tela-inference",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "tela-inference",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "tela-inference",
+		"relation": "informs",
+		"target": "diffusers-js"
+	},
+	{
+		"source": "vmsa-video-memory",
+		"relation": "informs",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "vmsa-video-memory",
+		"relation": "informs",
+		"target": "pi-67-context-memory"
 	}
 ]
