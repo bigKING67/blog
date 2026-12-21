@@ -3,7 +3,7 @@ name: Gemini 4 Hydrogen
 kind: model
 summary: Google 于 2026-11-12 正式推出的 Gemini 4 快速模型，面向日常编程、Agent 工作流和多模态输入；可通过 API 评估，但官方性能结果尚待独立复现。
 firstSeen: 2026-11-12
-updated: 2026-11-13
+updated: 2026-12-21
 status: research
 tags: [frontier-model, multimodal, coding, agent, model-routing]
 officialUrl: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
@@ -12,7 +12,7 @@ paperUrl: ""
 relevancePi67: 94
 relevanceAios: 88
 maturity: 85
-related: [gemini-4-argon]
+related: [gemini-4-argon, gemini-helium]
 timeline:
   - date: 2026-11-12
     title: Google 正式推出 Hydrogen
@@ -22,7 +22,14 @@ timeline:
     title: AI Radar 纳入独立评测候选
     summary: 已核验官方发布、模型卡和 Google Cloud 文档，具备 API 评估条件；未将厂商比较成绩认定为独立验证。
     status: research
+  - date: 2026-12-18
+    title: Gemini Helium 发布
+    summary: Google 公开面向高频任务的 Helium，并与 Hydrogen 比较效率；不据此变更 Hydrogen 状态或成熟度。
+    status: research
 sources:
+  - title: "Google: Introducing Gemini Helium"
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    published: "2026-12-18"
   - title: "Google: Introducing Gemini 4 Hydrogen"
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
     published: "2026-11-12"
