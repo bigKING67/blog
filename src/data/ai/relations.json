@@ -1953,5 +1953,70 @@
 		"source": "vmsa-video-memory",
 		"relation": "informs",
 		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "pi-roam",
+		"relation": "informs",
+		"target": "pi-coding-agent"
+	},
+	{
+		"source": "pi-roam",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "pi-roam",
+		"relation": "informs",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "pi-roam",
+		"relation": "informs",
+		"target": "aios-team-collaboration"
+	},
+	{
+		"source": "pi-roam",
+		"relation": "informs",
+		"target": "aios-agent-workspace"
+	},
+	{
+		"source": "claude-opus-5-6",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "claude-sonnet-5-6",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "claude-sonnet-5-6",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "pixverse-v7",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "pixverse-v7",
+		"relation": "informs",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "anthropic-rattle",
+		"relation": "informs",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "anthropic-rattle",
+		"relation": "informs",
+		"target": "review-craft-evaluation"
+	},
+	{
+		"source": "lfm3-model-family",
+		"relation": "informs",
+		"target": "pi-67-runtime"
 	}
 ]

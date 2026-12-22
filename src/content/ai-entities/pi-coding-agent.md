@@ -3,7 +3,7 @@ name: Pi Coding Agent
 kind: project
 summary: 开源 Coding Agent 与可扩展 Agent Harness，近期 v1.4.0 改进多模态分类、会话压缩、Codemode 并发和 Windows 兼容性。
 firstSeen: 2026-10-26
-updated: 2026-12-18
+updated: 2026-12-22
 status: research
 tags: [coding-agent, agent-harness, context-engineering, session, cross-platform]
 officialUrl: "https://pi.dev/"
@@ -12,7 +12,7 @@ paperUrl: ""
 relevancePi67: 99
 relevanceAios: 61
 maturity: 87
-related: [goose, oppi]
+related: ["goose","oppi","pi-roam"]
 timeline:
   - date: 2026-10-21
     title: Pi v1.4.0 发布
@@ -25,7 +25,14 @@ timeline:
     title: "Harness Hub 第三方 Oppi 扩展"
     summary: "公开扩展通过工具反馈及系统提示优化 Pi；作者使用同一排行榜轨迹进行设计，未做严格留出验证。并非 Pi 核心版本发布，保留原成熟度。"
     status: research
+  - date: 2026-12-21
+    title: "Pi Roam 与 Pi Durable 生态进展"
+    summary: "12 月 21 日 Earendil 发布独立 Pi Roam Alpha 并披露种子轮；不是 Pi CLI 核心版本更新。"
+    status: research
 sources:
+  - title: "Earendil announcement"
+    url: "https://earendil.com/posts/announcing-roam-and-seed/"
+    published: "2026-12-21"
   - title: "Harness Hub: Oppi"
     url: "https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har"
     published: "2026-12-17"
@@ -43,3 +50,7 @@ sources:
 ## 评测建议
 
 评测会话恢复、上下文压缩一致性、并发排队、Windows 交互和自定义模型适配。现有项目与版本均通过官方仓库直接来源核验；没有独立测量目标工程中的稳定性。
+
+## 2026-12-22 补充
+
+Pi Roam 是独立的协作产品，保留 Pi Coding Agent 原成熟度 87；生产隔离能力需单独评测。
