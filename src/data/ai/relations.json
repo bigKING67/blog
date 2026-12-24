@@ -1,5 +1,55 @@
 [
 	{
+		"source": "ideogram-4-6-layerize",
+		"relation": "informs",
+		"target": "ideogram-4-6-dev"
+	},
+	{
+		"source": "ideogram-4-6-layerize",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "ideogram-4-6-layerize",
+		"relation": "candidate_for",
+		"target": "aios-document-pipeline"
+	},
+	{
+		"source": "inferrax",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "inferrax",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "inferrax",
+		"relation": "informs",
+		"target": "mistral-5-nano"
+	},
+	{
+		"source": "n8n-nod",
+		"relation": "candidate_for",
+		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "n8n-nod",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "n8n-nod",
+		"relation": "informs",
+		"target": "pi-roam"
+	},
+	{
+		"source": "glm-5-4",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
 		"source": "openviking",
 		"relation": "candidate_for",
 		"target": "pi-67-context-memory"
