@@ -50,6 +50,76 @@
 		"target": "pi-67-runtime"
 	},
 	{
+		"source": "sensenova-decision-4b",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "sensenova-decision-4b",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "sensenova-decision-4b",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "sensenova-decision-4b",
+		"relation": "informs",
+		"target": "gemini-decision-2"
+	},
+	{
+		"source": "tencent-hy4-1-flash",
+		"relation": "informs",
+		"target": "tencent-hy4"
+	},
+	{
+		"source": "tencent-hy4-1-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "tencent-hy4-1-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "tencent-hy4-1-flash",
+		"relation": "candidate_for",
+		"target": "aios-document-pipeline"
+	},
+	{
+		"source": "inworld-voice-isolator",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "inworld-voice-isolator",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "inworld-voice-isolator",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "deepnote-data-apps-benchmark",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "deepnote-data-apps-benchmark",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "deepnote-data-apps-benchmark",
+		"relation": "candidate_for",
+		"target": "review-craft-evaluation"
+	},
+	{
 		"source": "openviking",
 		"relation": "candidate_for",
 		"target": "pi-67-context-memory"
