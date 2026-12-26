@@ -2138,5 +2138,75 @@
 		"source": "lfm3-model-family",
 		"relation": "informs",
 		"target": "pi-67-runtime"
+	},
+	{
+		"source": "ling-harness",
+		"relation": "informs",
+		"target": "pi-coding-agent"
+	},
+	{
+		"source": "ling-harness",
+		"relation": "informs",
+		"target": "oppi"
+	},
+	{
+		"source": "ling-harness",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "ling-harness",
+		"relation": "candidate_for",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "ling-harness",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "ling-3-3-flash",
+		"relation": "informs",
+		"target": "ling-3-2-flash"
+	},
+	{
+		"source": "ling-3-3-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "ling-3-3-flash",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "sage-ncp-preview-9b",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "sage-ncp-preview-9b",
+		"relation": "candidate_for",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "sage-ncp-preview-9b",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "apple-flito",
+		"relation": "informs",
+		"target": "hi3d-v1"
+	},
+	{
+		"source": "apple-flito",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "apple-flito",
+		"relation": "candidate_for",
+		"target": "aios-visual-memory"
 	}
 ]
