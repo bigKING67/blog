@@ -3,7 +3,7 @@ name: Pi Coding Agent
 kind: project
 summary: 开源 Coding Agent 与可扩展 Agent Harness，近期 v1.4.0 改进多模态分类、会话压缩、Codemode 并发和 Windows 兼容性。
 firstSeen: 2026-10-26
-updated: 2026-12-22
+updated: 2026-12-26
 status: research
 tags: [coding-agent, agent-harness, context-engineering, session, cross-platform]
 officialUrl: "https://pi.dev/"
@@ -12,7 +12,7 @@ paperUrl: ""
 relevancePi67: 99
 relevanceAios: 61
 maturity: 87
-related: ["goose","oppi","pi-roam"]
+related: ["goose","oppi","pi-roam","ling-harness"]
 timeline:
   - date: 2026-10-21
     title: Pi v1.4.0 发布
@@ -29,7 +29,14 @@ timeline:
     title: "Pi Roam 与 Pi Durable 生态进展"
     summary: "12 月 21 日 Earendil 发布独立 Pi Roam Alpha 并披露种子轮；不是 Pi CLI 核心版本更新。"
     status: research
+  - date: 2026-12-24
+    title: "Ling-Harness 第三方派生项目"
+    summary: "12 月 24 日 inclusionAI 发布独立 Pi 派生项目 Ling-Harness，面向长任务恢复、保真压缩与可选验证。并非 Pi 官方核心版本更新；保留成熟度 87。"
+    status: research
 sources:
+  - title: "Ling-Harness 官方版本记录"
+    url: "https://github.com/inclusionAI/Ling-Harness/releases"
+    published: "2026-12-24"
   - title: "Earendil announcement"
     url: "https://earendil.com/posts/announcing-roam-and-seed/"
     published: "2026-12-21"
@@ -54,3 +61,7 @@ sources:
 ## 2026-12-22 补充
 
 Pi Roam 是独立的协作产品，保留 Pi Coding Agent 原成熟度 87；生产隔离能力需单独评测。
+
+## 2026-12-26 补充
+
+12 月 24 日 inclusionAI 发布独立 Pi 派生项目 Ling-Harness，面向长任务恢复、保真压缩与可选验证。并非 Pi 官方核心版本更新；保留成熟度 87。
