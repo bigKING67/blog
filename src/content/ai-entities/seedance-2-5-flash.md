@@ -3,7 +3,7 @@ name: Doubao Seedance 2.5 Flash
 kind: model
 summary: 字节跳动在火山方舟开放的 Seedance 2.5 系列低分辨率视频生成档位，支持多模态参考、视频编辑及延长，模型 ID 为 doubao-seedance-2-5-flash-261115。
 firstSeen: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-23
 status: research
 tags: [video-generation, multimodal, video-editing, creative-tool, model-evaluation]
 officialUrl: "https://docs.volcengine.com/docs/ark/seedance-2-5?lang=zh"
@@ -12,7 +12,7 @@ paperUrl: ""
 relevancePi67: 54
 relevanceAios: 96
 maturity: 75
-related: [vidforge, hyperframes]
+related: [vidforge, hyperframes, seedance-2-6-flash]
 timeline:
   - date: 2026-11-15
     title: Flash 版本进入视频生成 API 型号列表
@@ -22,7 +22,14 @@ timeline:
     title: 纳入视频生成工程评测候选
     summary: 已用火山方舟官方模型公告与能力表核对型号及限制，尚未独立比较实际成本、速度与商品一致性。
     status: research
+  - date: 2026-12-22
+    title: "后继 Seedance 2.6 Flash 型号与价格公布"
+    summary: "2.5 Flash 并非本次模型更新对象；官方新型号新增1080p档位并列示480p与720p。保留原实体及成熟度，后继型号单独收录。"
+    status: research
 sources:
+  - title: "火山方舟：模型发布公告"
+    url: "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement"
+    published: "2026-12-22"
   - title: "火山方舟：2026 年 11 月模型发布公告"
     url: "https://console.volcengine.com/ark/region:cn-beijing/docs/model-release-announcement"
     published: "2026-11-16"
