@@ -1,5 +1,125 @@
 [
 	{
+		"source": "ideogram-4-6-layerize",
+		"relation": "informs",
+		"target": "ideogram-4-6-dev"
+	},
+	{
+		"source": "ideogram-4-6-layerize",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "ideogram-4-6-layerize",
+		"relation": "candidate_for",
+		"target": "aios-document-pipeline"
+	},
+	{
+		"source": "inferrax",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "inferrax",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "inferrax",
+		"relation": "informs",
+		"target": "mistral-5-nano"
+	},
+	{
+		"source": "n8n-nod",
+		"relation": "candidate_for",
+		"target": "pi-67-context-memory"
+	},
+	{
+		"source": "n8n-nod",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "n8n-nod",
+		"relation": "informs",
+		"target": "pi-roam"
+	},
+	{
+		"source": "glm-5-4",
+		"relation": "informs",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "sensenova-decision-4b",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "sensenova-decision-4b",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "sensenova-decision-4b",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "sensenova-decision-4b",
+		"relation": "informs",
+		"target": "gemini-decision-2"
+	},
+	{
+		"source": "tencent-hy4-1-flash",
+		"relation": "informs",
+		"target": "tencent-hy4"
+	},
+	{
+		"source": "tencent-hy4-1-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "tencent-hy4-1-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "tencent-hy4-1-flash",
+		"relation": "candidate_for",
+		"target": "aios-document-pipeline"
+	},
+	{
+		"source": "inworld-voice-isolator",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "inworld-voice-isolator",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "inworld-voice-isolator",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "deepnote-data-apps-benchmark",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "deepnote-data-apps-benchmark",
+		"relation": "candidate_for",
+		"target": "aios-decision-plane"
+	},
+	{
+		"source": "deepnote-data-apps-benchmark",
+		"relation": "candidate_for",
+		"target": "review-craft-evaluation"
+	},
+	{
 		"source": "openviking",
 		"relation": "candidate_for",
 		"target": "pi-67-context-memory"
@@ -2066,6 +2186,106 @@
 	},
 	{
 		"source": "google-security-oversight-agent",
+		"relation": "informs",
+		"target": "aios-agent-platform"
+	},
+	{
+		"source": "ling-harness",
+		"relation": "informs",
+		"target": "pi-coding-agent"
+	},
+	{
+		"source": "ling-harness",
+		"relation": "informs",
+		"target": "oppi"
+	},
+	{
+		"source": "ling-harness",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "ling-harness",
+		"relation": "candidate_for",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "ling-harness",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "ling-3-3-flash",
+		"relation": "informs",
+		"target": "ling-3-2-flash"
+	},
+	{
+		"source": "ling-3-3-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "ling-3-3-flash",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "sage-ncp-preview-9b",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "sage-ncp-preview-9b",
+		"relation": "candidate_for",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "sage-ncp-preview-9b",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "apple-flito",
+		"relation": "informs",
+		"target": "hi3d-v1"
+	},
+	{
+		"source": "apple-flito",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "apple-flito",
+		"relation": "candidate_for",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "nemotron-labs-dory2-0-4b",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "nemotron-labs-dory2-0-4b",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "nemotron-labs-dory2-0-4b",
+		"relation": "informs",
+		"target": "sage-ncp-preview-9b"
+	},
+	{
+		"source": "nanolize",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "nanolize",
+		"relation": "candidate_for",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "openai-agents-sdk",
 		"relation": "informs",
 		"target": "aios-agent-platform"
 	}
