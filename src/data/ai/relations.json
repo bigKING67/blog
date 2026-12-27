@@ -2208,5 +2208,35 @@
 		"source": "apple-flito",
 		"relation": "candidate_for",
 		"target": "aios-visual-memory"
+	},
+	{
+		"source": "nemotron-labs-dory2-0-4b",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "nemotron-labs-dory2-0-4b",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "nemotron-labs-dory2-0-4b",
+		"relation": "informs",
+		"target": "sage-ncp-preview-9b"
+	},
+	{
+		"source": "nanolize",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "nanolize",
+		"relation": "candidate_for",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "openai-agents-sdk",
+		"relation": "informs",
+		"target": "aios-agent-platform"
 	}
 ]
