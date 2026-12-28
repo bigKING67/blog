@@ -2288,5 +2288,45 @@
 		"source": "openai-agents-sdk",
 		"relation": "informs",
 		"target": "aios-agent-platform"
+	},
+	{
+		"source": "openmoss-eta-rl-27b",
+		"relation": "informs",
+		"target": "pi-coding-agent"
+	},
+	{
+		"source": "openmoss-eta-rl-27b",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "openmoss-eta-rl-27b",
+		"relation": "candidate_for",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "ms-swift",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "ms-swift",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "ms-swift",
+		"relation": "informs",
+		"target": "harness-adapters-qwen38-27b"
+	},
+	{
+		"source": "openai-bsd-strong-preprint",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "openai-bsd-strong-preprint",
+		"relation": "candidate_for",
+		"target": "review-craft-evaluation"
 	}
 ]
