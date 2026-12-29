@@ -1,9 +1,9 @@
 ---
 name: "Qwen Code"
 kind: project
-summary: "Apache 2.0 开源 Coding Agent；v0.30.0 改进会话隔离、ACP 进程分片及 Hook 治理。"
+summary: "Apache 2.0 开源 Coding Agent；v0.33.1 增强独立可执行文件、ACP 会话与受管工作区治理。"
 firstSeen: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-29
 status: research
 tags: ["coding-agent","runtime","worktree","acp"]
 officialUrl: "https://github.com/QwenLM/qwen-code"
@@ -18,7 +18,14 @@ timeline:
     title: "公开材料核验"
     summary: "12 月 13 日 v0.30.0 正式发布，子会话可基于父会话已提交 HEAD 创建独立 Git worktree；qwen serve 默认每个 ACP 子进程承载 8 个会话，工作区默认活跃会话上限从 32 提升到 128。Hook 支持持久禁用、会话级熔断及恢复，跨会话搜索支持最多 256 个工作区并对过期运行时拒绝执行。官方仓库标注 Apache 2.0。会话上限不是实测吞吐量，worktree 不是安全沙箱。此为既有项目版本更新而非新项目首发。"
     status: research
+  - date: 2026-12-28
+    title: "v0.33.1 运行时与会话治理"
+    summary: "官方 Release 新增 macOS arm64 与 glibc Linux x64/arm64 独立可执行文件构建路径、ACP 会话接口、待审批问题可见性及只读 Harness 记录；加密备份是内部基础设施，尚未启动用户备份。保留成熟度 85，未实测。"
+    status: research
 sources:
+  - title: "官方 v0.33.1 Release"
+    url: "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1"
+    published: "2026-12-28"
   - title: "官方 v0.30.0 Release"
     url: "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
     published: "2026-12-13"
@@ -35,3 +42,7 @@ sources:
 ## 研究启发
 
 pi-67 可参考进程池和会话恢复设计，测试资源占用、工作树清理、冲突检测；AIOS 可研究隔离任务工作区和状态恢复。
+
+## 2026-12-29 更新
+
+12 月 28 日发布的 v0.33.1 将 CLI、daemon、serve 的独立打包及会话接口继续统一。研究客户端与运行时解耦、会话审批和跨平台分发；构建支持不意味着所有平台已有预编译成品。内部加密备份尚未成为可用用户功能，工作区隔离仍须验证。

@@ -2328,5 +2328,80 @@
 		"source": "openai-bsd-strong-preprint",
 		"relation": "candidate_for",
 		"target": "review-craft-evaluation"
+	},
+	{
+		"source": "dt-ocr-1-0",
+		"relation": "informs",
+		"target": "lightonocr-3"
+	},
+	{
+		"source": "dt-ocr-1-0",
+		"relation": "informs",
+		"target": "paddleocr-vl-1-8"
+	},
+	{
+		"source": "dt-ocr-1-0",
+		"relation": "candidate_for",
+		"target": "aios-document-pipeline"
+	},
+	{
+		"source": "dt-ocr-1-0",
+		"relation": "candidate_for",
+		"target": "aios-multimodal-rag"
+	},
+	{
+		"source": "duo-1-2",
+		"relation": "informs",
+		"target": "gpt-live-1-2"
+	},
+	{
+		"source": "duo-1-2",
+		"relation": "informs",
+		"target": "amphionlive"
+	},
+	{
+		"source": "duo-1-2",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "duo-1-2",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "fermion-neutrino-2",
+		"relation": "informs",
+		"target": "inkling-2-mini"
+	},
+	{
+		"source": "fermion-neutrino-2",
+		"relation": "informs",
+		"target": "nemotron-labs-dory2-0-4b"
+	},
+	{
+		"source": "fermion-neutrino-2",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "fermion-neutrino-2",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "dexmal-dm1-flash",
+		"relation": "informs",
+		"target": "openmoss-eta-rl-27b"
+	},
+	{
+		"source": "dexmal-dm1-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "dexmal-dm1-flash",
+		"relation": "candidate_for",
+		"target": "aios-visual-memory"
 	}
 ]
