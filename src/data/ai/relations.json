@@ -2403,5 +2403,60 @@
 		"source": "dexmal-dm1-flash",
 		"relation": "candidate_for",
 		"target": "aios-visual-memory"
+	},
+	{
+		"source": "minicpm-o-5-5",
+		"relation": "informs",
+		"target": "gpt-live-1-2"
+	},
+	{
+		"source": "minicpm-o-5-5",
+		"relation": "informs",
+		"target": "duo-1-2"
+	},
+	{
+		"source": "minicpm-o-5-5",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "minicpm-o-5-5",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "sand-ai-magi-2",
+		"relation": "informs",
+		"target": "seedance-2-6"
+	},
+	{
+		"source": "sand-ai-magi-2",
+		"relation": "informs",
+		"target": "pixverse-v7"
+	},
+	{
+		"source": "sand-ai-magi-2",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "amazon-bedrock-managed-agents-openai",
+		"relation": "informs",
+		"target": "openai-agents-sdk"
+	},
+	{
+		"source": "amazon-bedrock-managed-agents-openai",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "amazon-bedrock-managed-agents-openai",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime-security"
+	},
+	{
+		"source": "amazon-bedrock-managed-agents-openai",
+		"relation": "candidate_for",
+		"target": "aios-agent-platform"
 	}
 ]
