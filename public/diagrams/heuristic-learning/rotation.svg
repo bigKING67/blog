@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 426" width="760" height="426" role="img" aria-labelledby="title desc">
+  <title id="title">旋转的盒盖，展开的一圈</title>
+  <desc id="desc">从上方零点开始，沿圆周顺时针读八个点。盒盖顺时针转过九十度，A 从零到二，B 从三到五，C 从七越过接缝到一。</desc>
+  <defs>
+    <g id="ring">
+      <circle r="87" fill="#fffdf9" stroke="#c2c9c8" stroke-width="2"/>
+      <circle r="64" fill="none" stroke="#c2c9c8" stroke-width="2" stroke-dasharray="3 5"/>
+      <path d="M-6 -98H6L0 -89Z" fill="#253f47"/>
+    </g>
+    <g id="strip">
+      <rect x="-29" y="-30" width="464" height="60" rx="10" fill="#fffdf9" stroke="#c2c9c8" stroke-width="1.6"/>
+      <path stroke="#d4dcd9" stroke-width="1.5" d="M29 -29v58M87 -29v58M145 -29v58M203 -29v58M261 -29v58M319 -29v58M377 -29v58"/>
+    </g>
+    <g id="A"><circle r="19" fill="#135e58"/><text y="7" font-size="21" font-weight="700" fill="white">A</text></g>
+    <g id="B"><circle r="19" fill="#465191"/><text y="7" font-size="21" font-weight="700" fill="white">B</text></g>
+    <g id="C"><circle r="19" fill="#b24623"/><text y="7" font-size="21" font-weight="700" fill="white">C</text></g>
+    <g id="arrow" stroke="#50646c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H34M26 -8L34 0L26 8"/></g>
+  </defs>
+  <rect width="760" height="426" rx="18" fill="#f6f4ef"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#203640">
+    <g transform="translate(123 114)">
+      <use xlink:href="#ring"/>
+      <text y="7" font-size="21" font-weight="600">原位</text>
+    <use xlink:href="#A" x="0" y="-64"/>
+    <circle cx="45.255" cy="-45.255" r="4" fill="#acb8bc"/>
+    <circle cx="64" cy="0" r="4" fill="#acb8bc"/>
+    <use xlink:href="#B" x="45.255" y="45.255"/>
+    <circle cx="0" cy="64" r="4" fill="#acb8bc"/>
+    <circle cx="-45.255" cy="45.255" r="4" fill="#acb8bc"/>
+    <circle cx="-64" cy="0" r="4" fill="#acb8bc"/>
+    <use xlink:href="#C" x="-45.255" y="-45.255"/>
+    </g>
+    <use xlink:href="#arrow" x="225" y="114"/>
+    <g transform="translate(303 114)">
+      <use xlink:href="#strip"/>
+    <use xlink:href="#A" x="0" y="0"/>
+    <circle cx="58" cy="0" r="4" fill="#acb8bc"/>
+    <circle cx="116" cy="0" r="4" fill="#acb8bc"/>
+    <use xlink:href="#B" x="174" y="0"/>
+    <circle cx="232" cy="0" r="4" fill="#acb8bc"/>
+    <circle cx="290" cy="0" r="4" fill="#acb8bc"/>
+    <circle cx="348" cy="0" r="4" fill="#acb8bc"/>
+    <use xlink:href="#C" x="406" y="0"/>
+    </g>
+    <g font-size="19" font-weight="600" fill="#4d6269">
+      <text x="303" y="68">0</text>
+      <text x="361" y="68">1</text>
+      <text x="419" y="68">2</text>
+      <text x="477" y="68">3</text>
+      <text x="535" y="68">4</text>
+      <text x="593" y="68">5</text>
+      <text x="651" y="68">6</text>
+      <text x="709" y="68">7</text>
+    </g>
+    <g fill="none" stroke="#13756b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M303 155v58h116v51m-7-8 7 8 7-8"/>
+    </g>
+    <text x="565" y="206" font-weight="600" font-size="22">顺时针转 90°</text>
+    <text x="565" y="239" fill="#13756b" font-size="22">每个点循环右移两格</text>
+    <g transform="translate(123 320)">
+      <use xlink:href="#ring"/>
+      <path fill="none" stroke="#4d6269" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M-22 0a22 22 0 0 1 44 0m-7-6 7 7 6-8"/>
+      <text font-size="21" y="25" font-weight="600">90°</text>
+    <circle cx="0" cy="-64" r="4" fill="#acb8bc"/>
+    <use xlink:href="#C" x="45.255" y="-45.255"/>
+    <use xlink:href="#A" x="64" y="0"/>
+    <circle cx="45.255" cy="45.255" r="4" fill="#acb8bc"/>
+    <circle cx="0" cy="64" r="4" fill="#acb8bc"/>
+    <use xlink:href="#B" x="-45.255" y="45.255"/>
+    <circle cx="-64" cy="0" r="4" fill="#acb8bc"/>
+    <circle cx="-45.255" cy="-45.255" r="4" fill="#acb8bc"/>
+    </g>
+    <use xlink:href="#arrow" x="225" y="320"/>
+    <g transform="translate(303 320)">
+      <use xlink:href="#strip"/>
+    <circle cx="0" cy="0" r="4" fill="#acb8bc"/>
+    <use xlink:href="#C" x="58" y="0"/>
+    <use xlink:href="#A" x="116" y="0"/>
+    <circle cx="174" cy="0" r="4" fill="#acb8bc"/>
+    <circle cx="232" cy="0" r="4" fill="#acb8bc"/>
+    <use xlink:href="#B" x="290" y="0"/>
+    <circle cx="348" cy="0" r="4" fill="#acb8bc"/>
+    <circle cx="406" cy="0" r="4" fill="#acb8bc"/>
+    </g>
+    <g font-size="19" font-weight="600" fill="#4d6269">
+      <text x="303" y="383">0</text>
+      <text x="361" y="383">1</text>
+      <text x="419" y="383">2</text>
+      <text x="477" y="383">3</text>
+      <text x="535" y="383">4</text>
+      <text x="593" y="383">5</text>
+      <text x="651" y="383">6</text>
+      <text x="709" y="383">7</text>
+    </g>
+  </g>
+</svg>
