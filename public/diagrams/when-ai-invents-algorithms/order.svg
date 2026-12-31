@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="488" viewBox="0 0 760 488" role="img" aria-labelledby="title desc">
+  <title id="title">A 通过后，B 和 C 分别还能拦下多少份文件</title>
+  <desc id="desc">每条横条代表通过 A 的 50 份文件，彩色为新增拦截，灰色为剩余。第一批先 B 少查 5 份，第二批先 C 少查 19 份。</desc>
+  <rect width="760" height="488" rx="20" fill="#f6f7f4"/>
+  <path d="M32 244H728" stroke="#cfd6d5" stroke-width="2"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#182c34">
+    <g font-size="27" font-weight="600">
+      <text x="32" y="56">第一批  ·  通过 A 的 50 份</text>
+      <text x="32" y="300">第二批  ·  通过 A 的 50 份</text>
+      <text x="728" y="56" text-anchor="end" fill="#006957">先 B，少查 5 份</text>
+      <text x="728" y="300" text-anchor="end" fill="#5046a3">先 C，少查 19 份</text>
+    </g>
+    <g transform="translate(0 92)">
+      <text x="35" y="29" font-size="29" font-weight="700">B</text>
+      <rect x="84" width="450" height="38" rx="5" fill="#dfe5e5"/>
+      <rect x="84" width="180" height="38" rx="5" fill="#087968"/>
+      <text x="728" y="28" text-anchor="end" font-size="24">拦 20，剩 30</text>
+    </g>
+    <g transform="translate(0 161)">
+      <text x="35" y="29" font-size="29" font-weight="700">C</text>
+      <rect x="84" width="450" height="38" rx="5" fill="#dfe5e5"/>
+      <rect x="84" width="135" height="38" rx="5" fill="#6258b3"/>
+      <text x="728" y="28" text-anchor="end" font-size="24">拦 15，剩 35</text>
+    </g>
+    <g transform="translate(0 336)">
+      <text x="35" y="29" font-size="29" font-weight="700">B</text>
+      <rect x="84" width="450" height="38" rx="5" fill="#dfe5e5"/>
+      <rect x="84" width="45" height="38" rx="5" fill="#087968"/>
+      <text x="728" y="28" text-anchor="end" font-size="24">拦 5，剩 45</text>
+    </g>
+    <g transform="translate(0 405)">
+      <text x="35" y="29" font-size="29" font-weight="700">C</text>
+      <rect x="84" width="450" height="38" rx="5" fill="#dfe5e5"/>
+      <rect x="84" width="216" height="38" rx="5" fill="#6258b3"/>
+      <text x="728" y="28" text-anchor="end" font-size="24">拦 24，剩 26</text>
+    </g>
+  </g>
+</svg>
