@@ -1,9 +1,9 @@
 ---
 name: "Qwen Code"
 kind: project
-summary: "Apache 2.0 开源 Coding Agent；v0.33.1 增强独立可执行文件、ACP 会话与受管工作区治理。"
+summary: "Apache 2.0 Coding Agent；v0.35.0 增强运行时资源治理、实验性 Swarm 及可审计技能草稿安装。"
 firstSeen: 2026-12-15
-updated: 2026-12-29
+updated: 2026-12-31
 status: research
 tags: ["coding-agent","runtime","worktree","acp"]
 officialUrl: "https://github.com/QwenLM/qwen-code"
@@ -22,7 +22,14 @@ timeline:
     title: "v0.33.1 运行时与会话治理"
     summary: "官方 Release 新增 macOS arm64 与 glibc Linux x64/arm64 独立可执行文件构建路径、ACP 会话接口、待审批问题可见性及只读 Harness 记录；加密备份是内部基础设施，尚未启动用户备份。保留成熟度 85，未实测。"
     status: research
+  - date: 2026-12-30
+    title: "v0.35.0 运行时资源与受控技能学习"
+    summary: "支持空闲运行时释放、运行中插入用户消息、压缩与模型切换事件可见性、默认关闭的实验性 Swarm，以及学习到的技能草稿可审计安装和回滚。保留成熟度 85，未进行独立测试。"
+    status: research
 sources:
+  - title: "官方 v0.35.0 Release"
+    url: "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0"
+    published: "2026-12-30"
   - title: "官方 v0.33.1 Release"
     url: "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1"
     published: "2026-12-28"
@@ -46,3 +53,7 @@ pi-67 可参考进程池和会话恢复设计，测试资源占用、工作树�
 ## 2026-12-29 更新
 
 12 月 28 日发布的 v0.33.1 将 CLI、daemon、serve 的独立打包及会话接口继续统一。研究客户端与运行时解耦、会话审批和跨平台分发；构建支持不意味着所有平台已有预编译成品。内部加密备份尚未成为可用用户功能，工作区隔离仍须验证。
+
+## 2026-12-31 更新
+
+研究学习策略的草稿、审核、安装、回滚及执行轨迹的分离。实验性 Swarm 默认关闭，不代表已经具备生产级多人隔离或故障恢复。

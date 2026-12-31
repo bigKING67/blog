@@ -2459,4 +2459,65 @@
 		"relation": "candidate_for",
 		"target": "aios-agent-platform"
 	}
+,
+	{
+		"source": "qwen-image-3-5",
+		"relation": "informs",
+		"target": "ideogram-4-6-layerize"
+	},
+	{
+		"source": "qwen-image-3-5",
+		"relation": "informs",
+		"target": "gpt-image-2-6"
+	},
+	{
+		"source": "qwen-image-3-5",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "seedworld-1-0-preview",
+		"relation": "informs",
+		"target": "google-genie-4"
+	},
+	{
+		"source": "seedworld-1-0-preview",
+		"relation": "informs",
+		"target": "seedance-2-6"
+	},
+	{
+		"source": "seedworld-1-0-preview",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "llada-3-0-air-preview",
+		"relation": "informs",
+		"target": "ling-3-2-air"
+	},
+	{
+		"source": "llada-3-0-air-preview",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "llada-3-0-air-preview",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "flashlvsm",
+		"relation": "informs",
+		"target": "apple-flito"
+	},
+	{
+		"source": "flashlvsm",
+		"relation": "candidate_for",
+		"target": "aios-visual-memory"
+	},
+	{
+		"source": "flashlvsm",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	}
 ]
