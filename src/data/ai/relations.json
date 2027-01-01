@@ -1,5 +1,90 @@
 [
 	{
+		"source": "gpt-code-video-skills",
+		"relation": "informs",
+		"target": "hyperframes"
+	},
+	{
+		"source": "gpt-code-video-skills",
+		"relation": "informs",
+		"target": "nanolize"
+	},
+	{
+		"source": "gpt-code-video-skills",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "gpt-code-video-skills",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "lastkv",
+		"relation": "informs",
+		"target": "qwen4-35b-a3b"
+	},
+	{
+		"source": "lastkv",
+		"relation": "candidate_for",
+		"target": "pi-67-context-engine"
+	},
+	{
+		"source": "lastkv",
+		"relation": "candidate_for",
+		"target": "pi-67-local-agent"
+	},
+	{
+		"source": "lastkv",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "qwen-audio-4",
+		"relation": "informs",
+		"target": "minicpm-o-5-5"
+	},
+	{
+		"source": "qwen-audio-4",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "qwen-audio-4",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "qwen-audio-4",
+		"relation": "candidate_for",
+		"target": "aios-creative-engine"
+	},
+	{
+		"source": "grok-5-beta",
+		"relation": "informs",
+		"target": "gpt-6-3-astra"
+	},
+	{
+		"source": "grok-5-beta",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "grok-5-beta",
+		"relation": "candidate_for",
+		"target": "pi-67-runtime"
+	},
+	{
+		"source": "river-1-base",
+		"relation": "informs",
+		"target": "deepseek-v4-1-flash"
+	},
+	{
+		"source": "river-1-base",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
 		"source": "ideogram-4-6-layerize",
 		"relation": "informs",
 		"target": "ideogram-4-6-dev"
