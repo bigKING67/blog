@@ -1,5 +1,55 @@
 [
 	{
+		"source": "arcee-neo-flash-base",
+		"relation": "informs",
+		"target": "nemotron-labs-dory2-0-4b"
+	},
+	{
+		"source": "arcee-neo-flash-base",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "arcee-neo-lite-base",
+		"relation": "informs",
+		"target": "arcee-neo-flash-base"
+	},
+	{
+		"source": "arcee-neo-lite-base",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "agnes-3-1-flash",
+		"relation": "informs",
+		"target": "qwen4-35b-a3b"
+	},
+	{
+		"source": "agnes-3-1-flash",
+		"relation": "candidate_for",
+		"target": "aios-video-rag"
+	},
+	{
+		"source": "agnes-3-1-flash",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "apodex-flash-1-0",
+		"relation": "candidate_for",
+		"target": "pi-67-deep-research"
+	},
+	{
+		"source": "apodex-flash-1-0",
+		"relation": "candidate_for",
+		"target": "pi-67-evaluation"
+	},
+	{
+		"source": "apodex-flash-1-0",
+		"relation": "informs",
+		"target": "nemotron-for-science"
+	},
+	{
 		"source": "gpt-code-video-skills",
 		"relation": "informs",
 		"target": "hyperframes"
